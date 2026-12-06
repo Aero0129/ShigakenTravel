@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>京都・滋賀 四日冬旅｜簡約互動行程指南 v9 (2026.12.14–12.17)</title>
+  <title>京都・滋賀 四日冬旅｜簡約互動行程指南 (2026.12.14–12.17)</title>
   <style>
     :root {
-      --bg-canvas: #F7F6F2;
+      --bg-canvas: #F8F7F3;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #EFECE6;
-      --ink-primary: #181F1C;
-      --ink-secondary: #4F5753;
-      --ink-muted: #7E8682;
+      --bg-subtle: #F0ECE4;
+      --ink-primary: #1C2420;
+      --ink-secondary: #4A544F;
+      --ink-muted: #7A8580;
       --border-soft: #E2DDD5;
       
       --c-navy: #1F364A;
@@ -25,9 +25,8 @@
       
       --radius-sm: 8px;
       --radius-md: 12px;
-      --radius-lg: 18px;
-      --shadow-subtle: 0 2px 10px rgba(24, 31, 28, 0.05);
-      --shadow-float: 0 12px 32px rgba(24, 31, 28, 0.12);
+      --radius-lg: 16px;
+      --shadow-subtle: 0 2px 10px rgba(28, 36, 32, 0.05);
     }
 
     * {
@@ -49,27 +48,20 @@
     }
 
     .app-shell {
-      max-width: 1280px;
+      width: 100%;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 20px 80px;
+      padding: 12px 12px 64px;
     }
 
+    /* 頂部標題與核心摘要 */
     .top-bar {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border-soft);
-    }
-
-    .brand-group h1 {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--c-navy);
     }
 
     .brand-eyebrow {
@@ -78,20 +70,27 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--c-teal);
-      margin-bottom: 2px;
+    }
+
+    .brand-group h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--c-navy);
+      line-height: 1.35;
     }
 
     .top-meta-pills {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .meta-tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       padding: 4px 10px;
       border-radius: 999px;
       background: var(--bg-surface);
@@ -115,6 +114,7 @@
       font-weight: 600;
     }
 
+    /* 純 CSS 單選按鈕日期切換 */
     .day-radio, .backup-radio {
       position: absolute;
       opacity: 0;
@@ -123,44 +123,37 @@
       pointer-events: none;
     }
 
+    /* 手機端原生橫向滑動分頁列 */
     .date-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .date-nav::-webkit-scrollbar { display: none; }
 
     .date-tab {
+      flex: 1 0 auto;
+      min-width: 130px;
+      padding: 9px 12px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 10px 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      cursor: pointer;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       user-select: none;
       touch-action: manipulation;
     }
 
-    .date-tab-num {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .date-tab-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .date-tab-cost {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
+    .date-tab-num { font-size: 11px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.04em; }
+    .date-tab-name { font-size: 13.5px; font-weight: 700; color: var(--ink-primary); white-space: nowrap; }
+    .date-tab-cost { font-size: 11px; color: var(--ink-muted); }
 
     #r-day1:checked ~ .date-nav label[for="r-day1"],
     #r-day2:checked ~ .date-nav label[for="r-day2"],
@@ -168,8 +161,7 @@
     #r-day4:checked ~ .date-nav label[for="r-day4"] {
       background: var(--c-navy);
       border-color: var(--c-navy);
-      color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(31, 54, 74, 0.16);
+      box-shadow: 0 4px 12px rgba(31, 54, 74, 0.16);
     }
 
     #r-day1:checked ~ .date-nav label[for="r-day1"] .date-tab-num,
@@ -195,47 +187,48 @@
       display: block;
     }
 
+    /* 手機端預設單欄自然向下垂直排列 */
     .workspace-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 22px;
-      align-items: start;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
+    /* 地圖卡片視窗（手機端自然流動，不強制吸頂阻擋視野） */
     .map-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-subtle);
-      position: sticky;
-      top: 16px;
-      z-index: 10;
+      width: 100%;
     }
 
     .map-header {
-      padding: 12px 18px;
+      padding: 10px 14px;
       background: #FAF8F4;
       border-bottom: 1px solid var(--border-soft);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
     .map-header-title {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--ink-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .playback-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
+      gap: 5px;
+      padding: 7px 12px;
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border-soft);
     }
@@ -245,426 +238,91 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 6px 11px;
-      min-height: 34px;
+      padding: 5px 9px;
+      min-height: 32px;
       border-radius: 6px;
       border: 1px solid var(--border-soft);
       background: var(--bg-surface);
       color: var(--ink-primary);
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    .ctrl-btn.play {
-      background: var(--c-navy);
-      border-color: var(--c-navy);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
+    .ctrl-btn.play { background: var(--c-navy); border-color: var(--c-navy); color: #FFFFFF; }
+    .ctrl-btn.play.playing { background: var(--c-amber); border-color: var(--c-amber); }
 
-    .ctrl-btn.play.playing {
-      background: var(--c-amber);
-      border-color: var(--c-amber);
-    }
+    .speed-pills { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-muted); }
+    .spd-btn { padding: 3px 7px; min-height: 26px; border-radius: 4px; border: 1px solid var(--border-soft); background: var(--bg-surface); color: var(--ink-secondary); font-size: 11px; cursor: pointer; }
+    .spd-btn.active { background: var(--c-navy-light); border-color: var(--c-navy); color: var(--c-navy); font-weight: 700; }
 
-    .speed-pills {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
+    .map-canvas-wrap { position: relative; background: #FAF9F5; width: 100%; }
+    .schematic-svg { width: 100%; height: auto; aspect-ratio: 640 / 460; display: block; user-select: none; }
 
-    .spd-btn {
-      padding: 4px 8px;
-      min-height: 28px;
-      border-radius: 4px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .spd-btn.active {
-      background: var(--c-navy-light);
-      border-color: var(--c-navy);
-      color: var(--c-navy);
-      font-weight: 700;
-    }
-
-    .map-canvas-wrap {
-      position: relative;
-      background: #FCFAF6;
-      width: 100%;
-    }
-
-    .schematic-svg {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 640 / 460;
-      display: block;
-      user-select: none;
-    }
-
-    @keyframes pulseRing {
-      0% { opacity: 0.9; stroke-width: 3.5; }
-      100% { opacity: 0.1; stroke-width: 1; }
-    }
+    @keyframes pulseRing { 0% { opacity: 0.9; stroke-width: 3.5; } 100% { opacity: 0.1; stroke-width: 1; } }
     .pulse-circle { animation: pulseRing 1.3s ease-out infinite; }
 
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -64; }
-    }
+    @keyframes dashFlow { to { stroke-dashoffset: -64; } }
     .css-flow-route { animation: dashFlow 3.2s linear infinite; }
     html.js-enabled .css-flow-route { opacity: 0.28; animation: none; }
     html.js-enabled .no-js-ambient-mover { display: none; }
 
-    .mini-hud {
-      padding: 10px 16px;
-      background: #F7FAF9;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .mini-hud-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mini-hud-target {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--c-teal);
-    }
-
-    .mini-hud-state {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--c-navy-light);
-      color: var(--c-navy);
-    }
-
+    .mini-hud { padding: 8px 12px; background: #F7FAF9; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; gap: 5px; }
+    .mini-hud-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mini-hud-target { font-size: 12.5px; font-weight: 700; color: var(--c-teal); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-hud-state { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--c-navy-light); color: var(--c-navy); white-space: nowrap; }
     .mini-hud-state.transfer { background: var(--c-amber-light); color: var(--c-amber); }
     .mini-hud-state.arrived { background: var(--c-sage-light); color: var(--c-sage); }
 
-    .mini-progress-bar {
-      height: 4px;
-      background: #E0E7EA;
-      border-radius: 999px;
-      overflow: hidden;
-    }
+    .mini-progress-bar { height: 3.5px; background: #E0E7EA; border-radius: 999px; overflow: hidden; }
+    .mini-progress-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--c-navy), var(--c-teal)); border-radius: 999px; }
 
-    .mini-progress-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--c-navy), var(--c-teal));
-      border-radius: 999px;
-    }
-
-    .map-legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-      padding: 8px 16px;
-      background: #FAF8F4;
-      border-top: 1px solid var(--border-soft);
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
+    .map-legend-bar { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 6px 12px; background: #FAF8F4; border-top: 1px solid var(--border-soft); font-size: 11px; color: var(--ink-muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 4px; }
-    .legend-line { width: 14px; height: 3.5px; border-radius: 2px; }
+    .legend-line { width: 12px; height: 3px; border-radius: 2px; }
 
-    .timeline-panel {
-      padding: 4px 0 20px;
-    }
-
-    .day-brief-text {
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px dashed var(--border-soft);
-      font-size: 13px;
-      color: var(--ink-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    /* 步進時間軸面板（無厚卡片堆疊，原地開合） */
+    .timeline-panel { padding: 2px 0 16px; }
+    .day-brief-text { padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px dashed var(--border-soft); font-size: 13px; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 3px; }
     .day-brief-text strong { color: var(--ink-primary); }
 
-    .stepper-list {
-      list-style: none;
-      position: relative;
-      padding-left: 24px;
-    }
+    .stepper-list { list-style: none; position: relative; padding-left: 20px; }
+    .stepper-list::before { content: ""; position: absolute; top: 12px; bottom: 24px; left: 6px; width: 2px; background: #D9D3C7; }
 
-    .stepper-list::before {
-      content: "";
-      position: absolute;
-      top: 12px;
-      bottom: 24px;
-      left: 7px;
-      width: 2px;
-      background: #D9D3C7;
-    }
+    .step-leg-connector { position: relative; margin: 6px 0 6px -2px; font-size: 11.5px; color: var(--ink-muted); display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 5px; background: var(--bg-subtle); }
+    .step-node-row { position: relative; margin-bottom: 12px; cursor: pointer; border-radius: var(--radius-sm); padding: 8px 10px; background: var(--bg-surface); border: 1px solid var(--border-soft); transition: all 0.15s ease; touch-action: manipulation; }
+    .step-node-row:active { transform: scale(0.99); }
+    .step-node-row.active { border-color: var(--c-navy); border-left: 4px solid var(--c-navy); box-shadow: 0 2px 8px rgba(31, 54, 74, 0.08); padding-left: 10px; }
 
-    .step-leg-connector {
-      position: relative;
-      margin: 8px 0 8px -2px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bg-subtle);
-    }
+    .step-dot { position: absolute; left: -19px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg-canvas); border: 2px solid var(--c-navy); transition: all 0.2s ease; }
+    .step-node-row.active .step-dot { transform: scale(1.3); background: var(--c-amber); border-color: #FFFFFF; box-shadow: 0 0 0 2px var(--c-navy); }
 
-    .step-node-row {
-      position: relative;
-      margin-bottom: 18px;
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      transition: background 0.15s ease;
-      touch-action: manipulation;
-    }
+    .step-row-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
+    .step-time-badge { font-family: -apple-system, BlinkMacSystemFont, "SF Mono", monospace; font-size: 12px; font-weight: 700; color: var(--c-navy); }
+    .step-title-text { font-size: 14.5px; font-weight: 600; color: var(--ink-primary); }
+    .step-badges-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 
-    .step-node-row:hover {
-      background: rgba(255, 255, 255, 0.7);
-    }
-
-    .step-node-row.active {
-      background: var(--bg-surface);
-      box-shadow: 0 2px 10px rgba(31, 54, 74, 0.08);
-      border-left: 3px solid var(--c-navy);
-      padding-left: 12px;
-    }
-
-    .step-dot {
-      position: absolute;
-      left: -21px;
-      top: 13px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--bg-canvas);
-      border: 2.5px solid var(--c-navy);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .step-node-row.active .step-dot {
-      transform: scale(1.35);
-      background: var(--c-amber);
-      border-color: #FFFFFF;
-      box-shadow: 0 0 0 2px var(--c-navy);
-    }
-
-    .step-row-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .step-time-badge {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Mono", monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--c-navy);
-    }
-
-    .step-title-text {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .step-badges-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-left: auto;
-    }
-
-    .micro-pill {
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--bg-subtle);
-      color: var(--ink-secondary);
-    }
+    .micro-pill { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--bg-subtle); color: var(--ink-secondary); }
     .micro-pill.loc { background: var(--c-teal-light); color: var(--c-teal); }
     .micro-pill.food { background: var(--c-amber-light); color: #8F5E24; }
     .micro-pill.warn { background: #F8EBE6; color: #A04A37; }
 
-    .step-subtitle-snippet {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 90%;
-    }
+    .step-subtitle-snippet { font-size: 12px; color: var(--ink-muted); margin-top: 4px; line-height: 1.45; }
 
-    .step-expand-hint {
-      font-size: 11px;
-      color: var(--c-teal);
-      margin-top: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
+    /* 原地平滑展開備忘（無全螢幕暗黑遮罩、無模糊濾鏡） */
+    .step-inline-detail { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-soft); font-size: 12.5px; color: var(--ink-secondary); flex-direction: column; gap: 6px; }
+    .step-node-row.expanded .step-inline-detail { display: flex; }
+    .step-detail-pos { font-size: 12px; font-weight: 600; color: var(--c-teal); }
+    .step-detail-desc { font-size: 13px; color: var(--ink-primary); line-height: 1.55; }
+    .step-detail-tip { background: #FAF5EB; border-left: 3px solid var(--c-amber); padding: 6px 9px; border-radius: 0 6px 6px 0; font-size: 12px; color: #6C5028; }
+    .step-detail-transit { background: var(--bg-subtle); padding: 6px 9px; border-radius: 6px; font-size: 12px; color: var(--ink-secondary); }
 
-    .detail-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 31, 28, 0.15);
-      z-index: 1000;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
-
-    .detail-overlay.open { display: block; }
-
-    .detail-sheet {
-      position: fixed;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 440px;
-      max-width: 90vw;
-      background: var(--bg-surface);
-      z-index: 1001;
-      box-shadow: -8px 0 32px rgba(24, 31, 28, 0.16);
-      padding: 24px;
-      overflow-y: auto;
-      transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .detail-overlay.open .detail-sheet {
-      transform: translateX(0);
-    }
-
-    .sheet-handle-bar {
-      display: none;
-      width: 36px;
-      height: 4px;
-      border-radius: 2px;
-      background: #D9D3C7;
-      margin: 0 auto 8px;
-    }
-
-    .sheet-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .sheet-time {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--c-teal);
-    }
-
-    .sheet-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-top: 2px;
-    }
-
-    .sheet-close-btn {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-canvas);
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .sheet-pos {
-      font-size: 13px;
-      color: var(--c-teal);
-    }
-
-    .sheet-desc {
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.65;
-    }
-
-    .sheet-tip-box {
-      background: #FAF6ED;
-      border-left: 3px solid var(--c-amber);
-      padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 13px;
-      color: #6C512C;
-    }
-
-    .sheet-transit-info {
-      background: var(--bg-canvas);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-    }
-
-    .backup-wrapper {
-      margin-top: 36px;
-      padding: 18px 22px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-    }
-
-    .backup-wrapper summary {
-      cursor: pointer;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-
-    .backup-filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 14px 0 16px;
-    }
-
-    .bk-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-canvas);
-      font-size: 12px;
-      color: var(--ink-secondary);
-      cursor: pointer;
-    }
+    /* 備案區域 */
+    .backup-wrapper { margin-top: 24px; padding: 14px 16px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); }
+    .backup-wrapper summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--ink-primary); display: flex; justify-content: space-between; align-items: center; user-select: none; }
+    .backup-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+    .bk-pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-canvas); font-size: 11.5px; color: var(--ink-secondary); cursor: pointer; }
 
     #bf-all:checked ~ .backup-filter-pills label[for="bf-all"],
     #bf-street:checked ~ .backup-filter-pills label[for="bf-street"],
@@ -682,91 +340,24 @@
       display: none;
     }
 
-    .backup-compact-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    .backup-compact-table th {
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 2px solid var(--border-soft);
-      color: var(--ink-muted);
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .backup-compact-table td {
-      padding: 10px 10px;
-      border-bottom: 1px solid #ECE7DE;
-      color: var(--ink-primary);
-      vertical-align: top;
-    }
-
+    .backup-compact-table { width: 100%; border-collapse: collapse; font-size: 12.5px; display: block; overflow-x: auto; }
+    .backup-compact-table th { text-align: left; padding: 7px 8px; border-bottom: 2px solid var(--border-soft); color: var(--ink-muted); font-size: 11px; font-weight: 700; }
+    .backup-compact-table td { padding: 8px 8px; border-bottom: 1px solid #EDE8E0; color: var(--ink-primary); vertical-align: top; }
     .backup-compact-table tr:last-child td { border-bottom: none; }
 
-    .compact-ref-box {
-      margin-top: 24px;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-    }
+    .compact-ref-box { margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--bg-surface); border: 1px solid var(--border-soft); font-size: 12px; color: var(--ink-secondary); }
     .compact-ref-box strong { color: var(--ink-primary); }
 
-    @media (max-width: 1024px) {
-      .date-nav { display: flex; overflow-x: auto; gap: 8px; -webkit-overflow-scrolling: touch; }
-      .date-tab { flex: 1 0 auto; min-width: 130px; }
-      .app-shell { padding: 12px 12px 64px; }
-      .top-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .date-nav { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .workspace-split { grid-template-columns: 1fr; gap: 16px; }
-
-      .map-box {
-        position: sticky;
-        top: 6px;
-        z-index: 50;
-        border-radius: var(--radius-md);
-        box-shadow: 0 4px 16px rgba(24, 31, 28, 0.1);
-      }
-
-      .schematic-svg {
-        max-height: 38vh;
-        width: 100%;
-      }
-
-      .playback-strip {
-        padding: 6px 12px;
-        gap: 4px;
-      }
-      .ctrl-btn {
-        padding: 5px 8px;
-        min-height: 30px;
-        font-size: 11.5px;
-      }
-      .speed-pills { width: 100%; justify-content: flex-end; margin-top: 2px; }
-
-      .detail-sheet {
-        right: 0;
-        left: 0;
-        top: auto;
-        bottom: 0;
-        width: 100%;
-        max-width: 100vw;
-        max-height: 75vh;
-        border-radius: 18px 18px 0 0;
-        padding: 16px 18px 28px;
-        transform: translateY(100%);
-      }
-      .sheet-handle-bar { display: block; }
-      .detail-overlay.open .detail-sheet {
-        transform: translateY(0);
-      }
-
-      .backup-compact-table { display: block; overflow-x: auto; }
+    /* 電腦桌面端佈局 (>= 1025px)：自動擴展為並排雙欄視野 */
+    @media (min-width: 1025px) {
+      .app-shell { padding: 22px 22px 80px; }
+      .top-bar { flex-direction: row; justify-content: space-between; align-items: center; }
+      .brand-group h1 { font-size: 22px; }
+      .date-nav { display: grid; grid-template-columns: repeat(4, 1fr); overflow-x: visible; padding-bottom: 0; }
+      .date-tab { min-width: 0; }
+      .workspace-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: start; }
+      .map-box { position: sticky; top: 16px; z-index: 10; }
+      .backup-compact-table { display: table; }
     }
   </style>
 </head>
@@ -790,1039 +381,33 @@
     <input class="day-radio" type="radio" name="day-selector" id="r-day3" value="2" />
     <input class="day-radio" type="radio" name="day-selector" id="r-day4" value="3" />
 
-    <nav class="date-nav" aria-label="日期選擇">
-      <label class="date-tab" for="r-day1">
-        <span class="date-tab-num">DAY 1 · 12/14 (一)</span>
-        <span class="date-tab-name">站南採買・晚場劇場</span>
-        <span class="date-tab-cost">交通約 ¥3,640</span>
+    <nav class="date-pills-bar date-nav" aria-label="日期選擇">
+      <label class="date-pill date-tab" for="r-day1">
+        <span class="pill-day date-tab-num">DAY 1 · 12/14 (一)</span>
+        <span class="pill-title date-tab-name">站南採買・晚場劇場</span>
+        <span class="pill-sub date-tab-cost">交通約 ¥3,640</span>
       </label>
-      <label class="date-tab" for="r-day2">
-        <span class="date-tab-num">DAY 2 · 12/15 (二)</span>
-        <span class="date-tab-name">晨參古剎・移宿大津坂本</span>
-        <span class="date-tab-cost">交通約 ¥3,100–4,300</span>
+      <label class="date-pill date-tab" for="r-day2">
+        <span class="pill-day date-tab-num">DAY 2 · 12/15 (二)</span>
+        <span class="pill-title date-tab-name">晨參古剎・移宿大津坂本</span>
+        <span class="pill-sub date-tab-cost">交通約 ¥3,100–4,300</span>
       </label>
-      <label class="date-tab" for="r-day3">
-        <span class="date-tab-num">DAY 3 · 12/16 (三)</span>
-        <span class="date-tab-name">美術館・近江八幡水鄉</span>
-        <span class="date-tab-cost">交通約 ¥10,500–11,500</span>
+      <label class="date-pill date-tab" for="r-day3">
+        <span class="pill-day date-tab-num">DAY 3 · 12/16 (三)</span>
+        <span class="pill-title date-tab-name">美術館・近江八幡水鄉</span>
+        <span class="pill-sub date-tab-cost">交通約 ¥10,500–11,500</span>
       </label>
-      <label class="date-tab" for="r-day4">
-        <span class="date-tab-num">DAY 4 · 12/17 (四)</span>
-        <span class="date-tab-name">三井寺・鰻魚・賦歸關空</span>
-        <span class="date-tab-cost">交通約 ¥5,840</span>
+      <label class="date-pill date-tab" for="r-day4">
+        <span class="pill-day date-tab-num">DAY 4 · 12/17 (四)</span>
+        <span class="pill-title date-tab-name">三井寺・鰻魚・賦歸關空</span>
+        <span class="pill-sub date-tab-cost">交通約 ¥5,840</span>
       </label>
     </nav>
 
-    <main class="days-container">
-      
-      <div class="day-workspace" id="panel-day1" data-day-idx="0">
-        <div class="workspace-split">
-          <!-- Left: Sticky Map Viewport -->
-          <section class="map-box" id="mapBox-day1">
-            <div class="map-header">
-              <span class="map-header-title">Day 1｜關西機場 ➔ 飯店 ➔ AEON 3F ➔ DX東寺末場 ➔ 東洋亭</span>
-              <span class="meta-tag highlight" id="counter-day1">第 1 / 6 站</span>
-            </div>
-
-            <div class="playback-strip js-only-controls">
-              <button class="ctrl-btn play play-btn" id="playBtn-day1" data-day="0" type="button">▶ 自動播放</button>
-              <button class="ctrl-btn prev-btn" data-day="0" type="button">⏮ 上一站</button>
-              <button class="ctrl-btn next-btn" data-day="0" type="button">⏭ 下一站</button>
-              <button class="ctrl-btn reset-btn" data-day="0" type="button">↺ 重置</button>
-              <div class="speed-pills">
-                <span>步調:</span>
-                <button class="spd-btn active" data-speed="1" type="button">1x</button>
-                <button class="spd-btn" data-speed="1.8" type="button">1.8x</button>
-              </div>
-            </div>
-
-            <div class="map-canvas-wrap">
-              
-      <svg class="schematic-svg" id="svg-day1" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Day 1｜關西機場 ➔ 飯店 ➔ AEON 3F ➔ DX東寺末場 ➔ 東洋亭">
-        <defs>
-          <filter id="softShadow-day1" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#181F1C" flood-opacity="0.2"/>
-          </filter>
-        </defs>
-        <g class="backdrop-layer"><line x1="40" y1="0" x2="40" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="100" y1="0" x2="100" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="160" y1="0" x2="160" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="220" y1="0" x2="220" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="280" y1="0" x2="280" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="340" y1="0" x2="340" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="400" y1="0" x2="400" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="460" y1="0" x2="460" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="520" y1="0" x2="520" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="580" y1="0" x2="580" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="40" x2="640" y2="40" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="100" x2="640" y2="100" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="160" x2="640" y2="160" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="220" x2="640" y2="220" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="280" x2="640" y2="280" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="340" x2="640" y2="340" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="400" x2="640" y2="400" stroke="#EFECE4" stroke-width="1"/>
-
-      <g transform="translate(596, 40)">
-        <circle cx="0" cy="0" r="17" fill="#FFFFFF" stroke="#D4CEC2" stroke-width="1.2"/>
-        <polygon points="0,-12 4,0 0,-3 -4,0" fill="#274156"/>
-        <polygon points="0,12 4,0 0,3 -4,0" fill="#C8C1B4"/>
-        <text x="0" y="-19" text-anchor="middle" font-size="11" font-weight="700" fill="#274156">N</text>
-      </g>
-    
-
-          <circle cx="325" cy="186" r="100" fill="rgba(39,65,86,0.03)" stroke="#D9D4C9" stroke-dasharray="4 4"/>
-          <circle cx="325" cy="186" r="185" fill="none" stroke="#E4DFD4" stroke-dasharray="4 4"/>
-          <rect x="145" y="178" width="440" height="16" rx="8" fill="#E7ECEF"/>
-          <text x="525" y="74" text-anchor="middle" font-size="12" fill="#86847C" font-weight="500">烏丸口（車站北側）</text>
-          <text x="525" y="342" text-anchor="middle" font-size="12" fill="#86847C" font-weight="500">八條口（車站南側）</text>
-          <text x="88" y="336" text-anchor="middle" font-size="12" fill="#86847C" font-weight="500">關西機場方向（80分）</text>
-        </g>
-        <g class="base-routes-layer"><path d="M 90 392 Q 175 240 325 186" fill="none" stroke="#274156" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 90 392 Q 175 240 325 186" fill="none" stroke="#274156" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 325 186 Q 398 152 468 134" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 325 186 Q 398 152 468 134" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 468 134 Q 390 175 325 186" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 468 134 Q 390 175 325 186" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 325 186 Q 336 260 348 328" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 325 186 Q 336 260 348 328" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 348 328 Q 280 380 205 386" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 348 328 Q 280 380 205 386" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 205 386 Q 322 305 432 248" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 205 386 Q 322 305 432 248" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/></g>
-        <g class="active-route-layer" id="activeRoute-day1"></g>
-        <g class="nodes-layer">
-          <g class="map-node" data-day="0" data-node-id="kix">
-            <circle cx="90" cy="392" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="80" y="382" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="90" cy="392" r="4" fill="#274156"/>
-            <text x="90" y="422" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">關西機場 T1</text>
-            <text x="90" y="422" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">關西機場 T1</text>
-            <text x="90" y="437" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">CI152 13:20 抵</text>
-            <text x="90" y="437" text-anchor="middle" font-size="11.5" fill="#66706B">CI152 13:20 抵</text>
-          </g>
-        
-          <g class="map-node" data-day="0" data-node-id="kyotoSta">
-            <circle cx="325" cy="186" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="315" y="176" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="325" cy="186" r="4" fill="#274156"/>
-            <text x="325" y="164" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 京都站</text>
-            <text x="325" y="164" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">JR 京都站</text>
-            <text x="325" y="179" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">交通核心樞紐</text>
-            <text x="325" y="179" text-anchor="middle" font-size="11.5" fill="#66706B">交通核心樞紐</text>
-          </g>
-        
-          <g class="map-node" data-day="0" data-node-id="hotelKyoto">
-            <circle cx="468" cy="134" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <polygon points="468,122 480,134 468,146 456,134" fill="#FFFFFF" stroke="#346978" stroke-width="2.8"/><circle cx="468" cy="134" r="3.8" fill="#346978"/>
-            <text x="482" y="138" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">三井花園飯店</text>
-            <text x="482" y="138" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">三井花園飯店</text>
-            <text x="482" y="153" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">烏丸口東側 3分</text>
-            <text x="482" y="153" text-anchor="start" font-size="11.5" fill="#66706B">烏丸口東側 3分</text>
-          </g>
-        
-          <g class="map-node" data-day="0" data-node-id="aeon">
-            <circle cx="348" cy="328" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="348" cy="328" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="348" cy="328" r="3.6" fill="#3D7058"/>
-            <text x="364" y="332" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">AEON MALL 3F</text>
-            <text x="364" y="332" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">AEON MALL 3F</text>
-            <text x="364" y="347" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">Montbell・Xebio</text>
-            <text x="364" y="347" text-anchor="start" font-size="11.5" fill="#66706B">Montbell・Xebio</text>
-          </g>
-        
-          <g class="map-node" data-day="0" data-node-id="dxtoji">
-            <circle cx="205" cy="386" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="205" cy="386" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="205" cy="386" r="3.6" fill="#3D7058"/>
-            <text x="191" y="390" text-anchor="end" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">DX東寺劇場</text>
-            <text x="191" y="390" text-anchor="end" font-size="13.5" font-weight="700" fill="#181F1C">DX東寺劇場</text>
-            <text x="191" y="405" text-anchor="end" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">末場 18:00–19:50</text>
-            <text x="191" y="405" text-anchor="end" font-size="11.5" fill="#66706B">末場 18:00–19:50</text>
-          </g>
-        
-          <g class="map-node" data-day="0" data-node-id="miyako">
-            <circle cx="432" cy="248" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="432" cy="248" r="9.5" fill="#FFF8EE" stroke="#B07D3A" stroke-width="2.8"/><circle cx="432" cy="248" r="3.6" fill="#B07D3A"/>
-            <text x="448" y="252" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">近鐵名店街</text>
-            <text x="448" y="252" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">近鐵名店街</text>
-            <text x="448" y="267" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">東洋亭（LO 21:00）</text>
-            <text x="448" y="267" text-anchor="start" font-size="11.5" fill="#66706B">東洋亭（LO 21:00）</text>
-          </g>
-        </g>
-        
-          <g class="no-js-ambient-mover">
-            <circle r="11" fill="#1F364A" stroke="#FFFFFF" stroke-width="2.4">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 90 392 Q 175 240 325 186 L 325 186 Q 398 152 468 134 L 468 134 Q 390 175 325 186 L 325 186 Q 336 260 348 328 L 348 328 Q 280 380 205 386 L 205 386 Q 322 305 432 248"/>
-            </circle>
-            <circle r="4" fill="#E5C38F">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 90 392 Q 175 240 325 186 L 325 186 Q 398 152 468 134 L 468 134 Q 390 175 325 186 L 325 186 Q 336 260 348 328 L 348 328 Q 280 380 205 386 L 205 386 Q 322 305 432 248"/>
-            </circle>
-          </g>
-        
-        <g class="vehicle-layer" id="vehicleLayer-day1"></g>
-      </svg>
-    
-            </div>
-
-            <div class="mini-hud" id="hud-day1">
-              <div class="mini-hud-top">
-                <span class="mini-hud-target" id="hudTitle-day1">13:20–14:15｜抵達關西國際機場（CI152）</span>
-                <span class="mini-hud-state arrived" id="hudStatus-day1">起點就緒</span>
-              </div>
-              <div class="mini-progress-bar">
-                <div class="mini-progress-fill" id="hudProgress-day1"></div>
-              </div>
-            </div>
-
-            <div class="map-legend-bar">
-              <span class="legend-item"><span class="legend-line" style="background:#274156;"></span>特急</span>
-              <span class="legend-item"><span class="legend-line" style="background:#346978;"></span>JR</span>
-              <span class="legend-item"><span class="legend-line" style="background:#3D7058;"></span>接駁車</span>
-              <span class="legend-item"><span class="legend-line" style="background:#B07D3A;"></span>計程車</span>
-              <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #9E523F;height:0;"></span>徒步</span>
-            </div>
-          </section>
-
-          <!-- Right: Stepper Timeline (Zero Heavy Cards!) -->
-          <section class="timeline-panel">
-            <div class="day-brief-text">
-              <div><strong>當日主軸：</strong>抵達京都・AEON 3F 裝備採買・DX東寺末場・百年洋食東洋亭</div>
-              <div><strong>預估交通費：</strong>HARUKA 指定席 ¥3,640（京都市區全行程步行 ¥0）</div>
-              <div><strong>氣候提醒：</strong>12 月中旬傍晚約 5–8°C，室內商場暖氣足，建議洋蔥式穿搭。</div>
-            </div>
-
-            <ol class="stepper-list">
-              
-          <li class="step-node-row active" data-day="0" data-step-idx="0">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">13:20–14:15</span>
-              <span class="step-title-text">抵達關西國際機場（CI152）</span>
-              <div class="step-badges-group"><span class="micro-pill loc">CI152 抵達</span></div>
-            </div>
-            <div class="step-subtitle-snippet">華航 CI152（09:45 桃園起飛）於 13:20 降落關西機場第一航廈，辦理入境通關與提領託運行李。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚄</span>
-                <span>特急 HARUKA 直達（80 分｜約 ¥3,640）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="0" data-step-idx="1">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">14:44–16:04</span>
-              <span class="step-title-text">特急 HARUKA 直達 JR 京都站</span>
-              <div class="step-badges-group"><span class="micro-pill loc">指定席 ¥3,640</span></div>
-            </div>
-            <div class="step-subtitle-snippet">免換車直達京都站，車程約 80 分鐘，車廂寬敞且行李置放便利，是講求舒適與時間效率的首選。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>出烏丸中央口徒步（3 分｜¥0）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="0" data-step-idx="2">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">16:15–16:30</span>
-              <span class="step-title-text">入住 三井花園飯店京都站前</span>
-              <div class="step-badges-group"><span class="micro-pill loc">Check-in</span></div>
-            </div>
-            <div class="step-subtitle-snippet">辦理入住手續並安置大件行李，卸下旅途負重，輕鬆步行前往車站南側開始採買。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>穿越京都站至八條口南側步行（8 分｜¥0）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="0" data-step-idx="3">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">16:40–18:10</span>
-              <span class="step-title-text">AEON MALL KYOTO 3F（Montbell ＆ Xebio）</span>
-              <div class="step-badges-group"><span class="micro-pill loc">營業至 21:00</span><span class="micro-pill loc">兩館 3F 相通</span></div>
-            </div>
-            <div class="step-subtitle-snippet">放完行李首站直奔 AEON MALL 3F。兩館三樓相通，一次逛齊 Montbell 京都站前店（Sakura 館 3F）與大型綜合運動賣場 Super Sports Xebio（Kaede 館 3F），從容挑選戶外裝備與 ASICS 鞋款並辦理退稅。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>自 AEON MALL 向西南徒步（8 分｜¥0）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="0" data-step-idx="4">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">18:20–19:50</span>
-              <span class="step-title-text">DX東寺劇場（第 4 回最終場）</span>
-              <div class="step-badges-group"><span class="micro-pill warn">末場 18:00–19:50</span><span class="micro-pill warn">純現金・禁攝影</span></div>
-            </div>
-            <div class="step-subtitle-snippet">依劇場官網表定，第 4 回（18:00–19:50）為當日最終場，採自由中途入場制。18:20 入場既能晚一點進劇場，又能完整感受關西僅存的昭和大眾舞台美學。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>自劇場步行返八條口名店街（10 分｜¥0）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="0" data-step-idx="5">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">20:05–21:45</span>
-              <span class="step-title-text">晚餐：東洋亭 近鐵店 ＆ 沿途 Lawson 尋寶</span>
-              <div class="step-badges-group"><span class="micro-pill food">Tabelog 3.5+</span><span class="micro-pill warn">LO 21:00</span></div>
-            </div>
-            <div class="step-subtitle-snippet">散場後步行約 10 分鐘返八條口享用百年鋁箔漢堡排與冰鎮番茄沙拉（人均約 ¥2,500）。餐後沿八條口與烏丸口 Lawson 門市順路確認 Coleman 聯名雨衣與自動折疊傘庫存，輕鬆步行回飯店。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-            </ol>
-          </section>
-        </div>
-      </div>
-    
-      <div class="day-workspace" id="panel-day2" data-day-idx="1">
-        <div class="workspace-split">
-          <!-- Left: Sticky Map Viewport -->
-          <section class="map-box" id="mapBox-day2">
-            <div class="map-header">
-              <span class="map-header-title">Day 2｜東本願寺 ➔ 移宿大津王子 ➔ 比叡山坂本 ➔ 鶴喜蕎麥 ➔ 松喜屋</span>
-              <span class="meta-tag highlight" id="counter-day2">第 1 / 5 站</span>
-            </div>
-
-            <div class="playback-strip js-only-controls">
-              <button class="ctrl-btn play play-btn" id="playBtn-day2" data-day="1" type="button">▶ 自動播放</button>
-              <button class="ctrl-btn prev-btn" data-day="1" type="button">⏮ 上一站</button>
-              <button class="ctrl-btn next-btn" data-day="1" type="button">⏭ 下一站</button>
-              <button class="ctrl-btn reset-btn" data-day="1" type="button">↺ 重置</button>
-              <div class="speed-pills">
-                <span>步調:</span>
-                <button class="spd-btn active" data-speed="1" type="button">1x</button>
-                <button class="spd-btn" data-speed="1.8" type="button">1.8x</button>
-              </div>
-            </div>
-
-            <div class="map-canvas-wrap">
-              
-      <svg class="schematic-svg" id="svg-day2" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Day 2｜東本願寺 ➔ 移宿大津王子 ➔ 比叡山坂本 ➔ 鶴喜蕎麥 ➔ 松喜屋">
-        <defs>
-          <filter id="softShadow-day2" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#181F1C" flood-opacity="0.2"/>
-          </filter>
-        </defs>
-        <g class="backdrop-layer"><line x1="40" y1="0" x2="40" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="100" y1="0" x2="100" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="160" y1="0" x2="160" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="220" y1="0" x2="220" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="280" y1="0" x2="280" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="340" y1="0" x2="340" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="400" y1="0" x2="400" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="460" y1="0" x2="460" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="520" y1="0" x2="520" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="580" y1="0" x2="580" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="40" x2="640" y2="40" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="100" x2="640" y2="100" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="160" x2="640" y2="160" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="220" x2="640" y2="220" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="280" x2="640" y2="280" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="340" x2="640" y2="340" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="400" x2="640" y2="400" stroke="#EFECE4" stroke-width="1"/>
-
-      <g transform="translate(596, 40)">
-        <circle cx="0" cy="0" r="17" fill="#FFFFFF" stroke="#D4CEC2" stroke-width="1.2"/>
-        <polygon points="0,-12 4,0 0,-3 -4,0" fill="#274156"/>
-        <polygon points="0,12 4,0 0,3 -4,0" fill="#C8C1B4"/>
-        <text x="0" y="-19" text-anchor="middle" font-size="11" font-weight="700" fill="#274156">N</text>
-      </g>
-    
-
-          <path d="M 372,20 C 430,45 455,95 460,165 C 466,225 436,270 444,325 C 452,375 498,415 512,460 L 640,460 L 640,20 Z" fill="#DCEAEF" stroke="#A7CAD6" stroke-width="1.6"/>
-          <path d="M 458,340 Q 434,390 424,455" fill="none" stroke="#A7CAD6" stroke-width="6" opacity="0.45"/>
-          <path d="M 18,165 Q 76,88 134,142 Q 168,170 185,190 L 18,190 Z" fill="#EAECE6" opacity="0.7"/>
-          <text x="540" y="195" text-anchor="middle" font-size="19" fill="#588696" font-weight="600">琵 琶 湖</text>
-          <text x="540" y="217" text-anchor="middle" font-size="12" fill="#769DAA" font-weight="600">Lake Biwa</text>
-          <text x="76" y="162" text-anchor="middle" font-size="11.5" fill="#7D877E" font-weight="600">比叡山麓</text>
-          <text x="112" y="428" text-anchor="middle" font-size="11.5" fill="#86847C" font-weight="600">京都市區（西側）</text>
-        </g>
-        <g class="base-routes-layer"><path d="M 112 270 Q 96 320 112 374" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 112 270 Q 96 320 112 374" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 112 374 Q 192 340 268 320" fill="none" stroke="#346978" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 112 374 Q 192 340 268 320" fill="none" stroke="#346978" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 268 320 Q 324 280 382 270" fill="none" stroke="#3D7058" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 268 320 Q 324 280 382 270" fill="none" stroke="#3D7058" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 382 270 Q 330 312 268 320" fill="none" stroke="#3D7058" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 382 270 Q 330 312 268 320" fill="none" stroke="#3D7058" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 268 320 Q 266 214 298 124" fill="none" stroke="#346978" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 268 320 Q 266 214 298 124" fill="none" stroke="#346978" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 298 124 Q 248 92 192 84" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 298 124 Q 248 92 192 84" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 192 84 Q 248 114 298 124" fill="none" stroke="#9E523F" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 192 84 Q 248 114 298 124" fill="none" stroke="#9E523F" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M 298 124 Q 302 224 268 320" fill="none" stroke="#346978" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 298 124 Q 302 224 268 320" fill="none" stroke="#346978" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 268 320 Q 324 280 382 270" fill="none" stroke="#3D7058" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 268 320 Q 324 280 382 270" fill="none" stroke="#3D7058" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 382 270 Q 440 326 432 392" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 382 270 Q 440 326 432 392" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/></g>
-        <g class="active-route-layer" id="activeRoute-day2"></g>
-        <g class="nodes-layer">
-          <g class="map-node" data-day="1" data-node-id="higashi">
-            <circle cx="112" cy="270" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="112" cy="270" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="112" cy="270" r="3.6" fill="#3D7058"/>
-            <text x="98" y="274" text-anchor="end" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">東本願寺</text>
-            <text x="98" y="274" text-anchor="end" font-size="13.5" font-weight="700" fill="#181F1C">東本願寺</text>
-            <text x="98" y="289" text-anchor="end" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">07:30 清晨參拜</text>
-            <text x="98" y="289" text-anchor="end" font-size="11.5" fill="#66706B">07:30 清晨參拜</text>
-          </g>
-        
-          <g class="map-node" data-day="1" data-node-id="kyotoSta">
-            <circle cx="112" cy="374" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="102" y="364" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="112" cy="374" r="4" fill="#274156"/>
-            <text x="112" y="402" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 京都站</text>
-            <text x="112" y="402" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">JR 京都站</text>
-            <text x="112" y="417" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">10:20 搭新快速赴大津</text>
-            <text x="112" y="417" text-anchor="middle" font-size="11.5" fill="#66706B">10:20 搭新快速赴大津</text>
-          </g>
-        
-          <g class="map-node" data-day="1" data-node-id="otsuSta">
-            <circle cx="268" cy="320" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="258" y="310" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="268" cy="320" r="4" fill="#274156"/>
-            <text x="260" y="348" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 大津站</text>
-            <text x="260" y="348" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">JR 大津站</text>
-            <text x="260" y="363" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">滋賀轉乘樞紐</text>
-            <text x="260" y="363" text-anchor="middle" font-size="11.5" fill="#66706B">滋賀轉乘樞紐</text>
-          </g>
-        
-          <g class="map-node" data-day="1" data-node-id="princeHotel">
-            <circle cx="382" cy="270" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <polygon points="382,258 394,270 382,282 370,270" fill="#FFFFFF" stroke="#346978" stroke-width="2.8"/><circle cx="382" cy="270" r="3.8" fill="#346978"/>
-            <text x="398" y="274" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">大津王子大飯店</text>
-            <text x="398" y="274" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">大津王子大飯店</text>
-            <text x="398" y="289" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">琵琶湖南岸湖畔</text>
-            <text x="398" y="289" text-anchor="start" font-size="11.5" fill="#66706B">琵琶湖南岸湖畔</text>
-          </g>
-        
-          <g class="map-node" data-day="1" data-node-id="sakamotoSta">
-            <circle cx="298" cy="124" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="288" y="114" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="298" cy="124" r="4" fill="#274156"/>
-            <text x="313" y="128" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">比叡山坂本站</text>
-            <text x="313" y="128" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">比叡山坂本站</text>
-            <text x="313" y="143" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">JR 湖西線北上</text>
-            <text x="313" y="143" text-anchor="start" font-size="11.5" fill="#66706B">JR 湖西線北上</text>
-          </g>
-        
-          <g class="map-node" data-day="1" data-node-id="tsuruki">
-            <circle cx="192" cy="84" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="192" cy="84" r="9.5" fill="#FFF8EE" stroke="#B07D3A" stroke-width="2.8"/><circle cx="192" cy="84" r="3.6" fill="#B07D3A"/>
-            <text x="192" y="66" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">鶴喜蕎麥・舊竹林院</text>
-            <text x="192" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">鶴喜蕎麥・舊竹林院</text>
-            <text x="192" y="81" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">比叡山門前町</text>
-            <text x="192" y="81" text-anchor="middle" font-size="11.5" fill="#66706B">比叡山門前町</text>
-          </g>
-        
-          <g class="map-node" data-day="1" data-node-id="matsukiya">
-            <circle cx="432" cy="392" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="432" cy="392" r="9.5" fill="#FFF8EE" stroke="#B07D3A" stroke-width="2.8"/><circle cx="432" cy="392" r="3.6" fill="#B07D3A"/>
-            <text x="447" y="396" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">松喜屋 本店</text>
-            <text x="447" y="396" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">松喜屋 本店</text>
-            <text x="447" y="411" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">瀨田川唐橋旁</text>
-            <text x="447" y="411" text-anchor="start" font-size="11.5" fill="#66706B">瀨田川唐橋旁</text>
-          </g>
-        </g>
-        
-          <g class="no-js-ambient-mover">
-            <circle r="11" fill="#1F364A" stroke="#FFFFFF" stroke-width="2.4">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 112 270 Q 96 320 112 374 L 112 374 Q 192 340 268 320 L 268 320 Q 324 280 382 270 L 382 270 Q 330 312 268 320 L 268 320 Q 266 214 298 124 L 298 124 Q 248 92 192 84 L 192 84 Q 248 114 298 124 L 298 124 Q 302 224 268 320 L 268 320 Q 324 280 382 270 L 382 270 Q 440 326 432 392"/>
-            </circle>
-            <circle r="4" fill="#E5C38F">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 112 270 Q 96 320 112 374 L 112 374 Q 192 340 268 320 L 268 320 Q 324 280 382 270 L 382 270 Q 330 312 268 320 L 268 320 Q 266 214 298 124 L 298 124 Q 248 92 192 84 L 192 84 Q 248 114 298 124 L 298 124 Q 302 224 268 320 L 268 320 Q 324 280 382 270 L 382 270 Q 440 326 432 392"/>
-            </circle>
-          </g>
-        
-        <g class="vehicle-layer" id="vehicleLayer-day2"></g>
-      </svg>
-    
-            </div>
-
-            <div class="mini-hud" id="hud-day2">
-              <div class="mini-hud-top">
-                <span class="mini-hud-target" id="hudTitle-day2">07:30–08:45｜東本願寺 清晨參拜（視體力順遊西本願寺）</span>
-                <span class="mini-hud-state arrived" id="hudStatus-day2">起點就緒</span>
-              </div>
-              <div class="mini-progress-bar">
-                <div class="mini-progress-fill" id="hudProgress-day2"></div>
-              </div>
-            </div>
-
-            <div class="map-legend-bar">
-              <span class="legend-item"><span class="legend-line" style="background:#274156;"></span>特急</span>
-              <span class="legend-item"><span class="legend-line" style="background:#346978;"></span>JR</span>
-              <span class="legend-item"><span class="legend-line" style="background:#3D7058;"></span>接駁車</span>
-              <span class="legend-item"><span class="legend-line" style="background:#B07D3A;"></span>計程車</span>
-              <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #9E523F;height:0;"></span>徒步</span>
-            </div>
-          </section>
-
-          <!-- Right: Stepper Timeline (Zero Heavy Cards!) -->
-          <section class="timeline-panel">
-            <div class="day-brief-text">
-              <div><strong>當日主軸：</strong>東本願寺晨參・移宿大津湖畔・坂本本家鶴喜蕎麥＆舊竹林院・松喜屋近江牛</div>
-              <div><strong>預估交通費：</strong>JR ¥680 ＋ 計程車約 ¥2,400–¥3,600（飯店接駁車免費）</div>
-              <div><strong>氣候提醒：</strong>清晨京都氣溫偏低；午後琵琶湖畔與比叡山麓風大，建議穿著防風保暖外套。</div>
-            </div>
-
-            <ol class="stepper-list">
-              
-          <li class="step-node-row active" data-day="1" data-step-idx="0">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">07:30–08:45</span>
-              <span class="step-title-text">東本願寺 清晨參拜（視體力順遊西本願寺）</span>
-              <div class="step-badges-group"><span class="micro-pill loc">冬季 06:20 開門</span></div>
-            </div>
-            <div class="step-subtitle-snippet">冬季開放 06:20–16:30。在清冷晨光中走進世界最大級木造「御影堂」，感受零觀光客的古都靜謐；若有興致可順路至西本願寺散步。參拜完回飯店悠閒享用早餐並整理退房。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>步行至京都站（3分）➔ JR 新快速至大津（9分 ¥200）➔ 飯店免費接駁車（10分）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="1" data-step-idx="1">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">10:20–11:00</span>
-              <span class="step-title-text">京都站 ➔ 移宿 琵琶湖大津王子大飯店</span>
-              <div class="step-badges-group"><span class="micro-pill loc">JR 9分 ¥200</span><span class="micro-pill loc">免費接駁車</span></div>
-            </div>
-            <div class="step-subtitle-snippet">免去市區計程車奔波，自京都站搭乘 JR 琵琶湖線新快速僅 9 分鐘直達大津站，出站轉乘大津王子大飯店免費接駁巴士直抵大廳寄放行李。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚌</span>
-                <span>接駁車回大津站 ➔ JR 湖西線至比叡山坂本（12分 ¥240）➔ 參道徒步</span>
-              </div>
-            
-          <li class="step-node-row" data-day="1" data-step-idx="2">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">11:30–14:30</span>
-              <span class="step-title-text">坂本門前町：本家鶴喜蕎麥（午餐）＆ 穴太眾積・舊竹林院</span>
-              <div class="step-badges-group"><span class="micro-pill food">Tabelog 3.55</span><span class="micro-pill warn">LO 15:30</span></div>
-            </div>
-            <div class="step-subtitle-snippet">接駁車回大津站搭 JR 湖西線北上至比叡山坂本站。提早抵達創業三百年的文化財老鋪「本家鶴喜蕎麥」，完全避開正午排隊人潮（人均約 ¥1,800–¥2,500）。餐後從容漫步日吉大社參道石垣與舊竹林院靜謐庭園。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>JR 湖西線返大津（12分 ¥240）➔ 飯店免費接駁車（10分）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="1" data-step-idx="3">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">15:00–17:00</span>
-              <span class="step-title-text">入住 Lake Floor 景觀房・午後賞湖放鬆</span>
-              <div class="step-badges-group"><span class="micro-pill loc">Lake Floor 湖景</span></div>
-            </div>
-            <div class="step-subtitle-snippet">返回飯店辦理入住。於丹下健三設計的半圓形高塔 Lake Floor 客房內泡杯熱茶，從容眺望冬日琵琶湖開闊煙波與日落暮色，享受奢華度假步調。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚕</span>
-                <span>飯店門口搭計程車直達（8 分｜約 ¥1,200）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="1" data-step-idx="4">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">17:30–19:30</span>
-              <span class="step-title-text">晚餐：れすとらん 松喜屋 本店（近江牛元祖）</span>
-              <div class="step-badges-group"><span class="micro-pill food">Tabelog 3.65</span><span class="micro-pill warn">務必提前預約</span></div>
-            </div>
-            <div class="step-subtitle-snippet">明治時期進貢宮內省的近江牛發源名店。由主廚於鐵板前精準火候呈現特選近江牛排，或選擇醇厚壽喜燒套餐（人均約 ¥12,000–¥18,000）。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-            </ol>
-          </section>
-        </div>
-      </div>
-    
-      <div class="day-workspace" id="panel-day3" data-day-idx="2">
-        <div class="workspace-split">
-          <!-- Left: Sticky Map Viewport -->
-          <section class="map-box" id="mapBox-day3">
-            <div class="map-header">
-              <span class="map-header-title">Day 3｜大津 ➔ 佐川美術館 ➔ 八幡堀水鄉・近江八幡 ➔ 大津かね吉</span>
-              <span class="meta-tag highlight" id="counter-day3">第 1 / 6 站</span>
-            </div>
-
-            <div class="playback-strip js-only-controls">
-              <button class="ctrl-btn play play-btn" id="playBtn-day3" data-day="2" type="button">▶ 自動播放</button>
-              <button class="ctrl-btn prev-btn" data-day="2" type="button">⏮ 上一站</button>
-              <button class="ctrl-btn next-btn" data-day="2" type="button">⏭ 下一站</button>
-              <button class="ctrl-btn reset-btn" data-day="2" type="button">↺ 重置</button>
-              <div class="speed-pills">
-                <span>步調:</span>
-                <button class="spd-btn active" data-speed="1" type="button">1x</button>
-                <button class="spd-btn" data-speed="1.8" type="button">1.8x</button>
-              </div>
-            </div>
-
-            <div class="map-canvas-wrap">
-              
-      <svg class="schematic-svg" id="svg-day3" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Day 3｜大津 ➔ 佐川美術館 ➔ 八幡堀水鄉・近江八幡 ➔ 大津かね吉">
-        <defs>
-          <filter id="softShadow-day3" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#181F1C" flood-opacity="0.2"/>
-          </filter>
-        </defs>
-        <g class="backdrop-layer"><line x1="40" y1="0" x2="40" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="100" y1="0" x2="100" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="160" y1="0" x2="160" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="220" y1="0" x2="220" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="280" y1="0" x2="280" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="340" y1="0" x2="340" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="400" y1="0" x2="400" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="460" y1="0" x2="460" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="520" y1="0" x2="520" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="580" y1="0" x2="580" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="40" x2="640" y2="40" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="100" x2="640" y2="100" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="160" x2="640" y2="160" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="220" x2="640" y2="220" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="280" x2="640" y2="280" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="340" x2="640" y2="340" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="400" x2="640" y2="400" stroke="#EFECE4" stroke-width="1"/>
-
-      <g transform="translate(596, 40)">
-        <circle cx="0" cy="0" r="17" fill="#FFFFFF" stroke="#D4CEC2" stroke-width="1.2"/>
-        <polygon points="0,-12 4,0 0,-3 -4,0" fill="#274156"/>
-        <polygon points="0,12 4,0 0,3 -4,0" fill="#C8C1B4"/>
-        <text x="0" y="-19" text-anchor="middle" font-size="11" font-weight="700" fill="#274156">N</text>
-      </g>
-    
-
-          <path d="M 20,20 L 340,20 C 330,90 315,155 270,210 C 232,258 175,305 140,365 C 122,395 100,420 20,435 Z" fill="#DCEAEF" stroke="#A7CAD6" stroke-width="1.6"/>
-          <text x="145" y="168" text-anchor="middle" font-size="19" fill="#588696" font-weight="600">琵 琶 湖</text>
-          <text x="145" y="190" text-anchor="middle" font-size="12" fill="#769DAA" font-weight="600">Lake Biwa</text>
-          <text x="512" y="346" text-anchor="middle" font-size="12" fill="#86847C" font-weight="600">湖東平原・JR 琵琶湖線</text>
-        </g>
-        <g class="base-routes-layer"><path d="M 116 374 Q 146 398 188 408" fill="none" stroke="#3D7058" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 116 374 Q 146 398 188 408" fill="none" stroke="#3D7058" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 188 408 Q 280 366 344 292" fill="none" stroke="#346978" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 188 408 Q 280 366 344 292" fill="none" stroke="#346978" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 344 292 Q 310 228 258 196" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 344 292 Q 310 228 258 196" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 258 196 Q 314 118 406 82" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 258 196 Q 314 118 406 82" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 406 82 Q 468 118 496 182" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 406 82 Q 468 118 496 182" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 496 182 Q 420 345 188 408" fill="none" stroke="#346978" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 496 182 Q 420 345 188 408" fill="none" stroke="#346978" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 188 408 Q 146 398 116 374" fill="none" stroke="#3D7058" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 188 408 Q 146 398 116 374" fill="none" stroke="#3D7058" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 116 374 Q 168 342 224 336" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 116 374 Q 168 342 224 336" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/></g>
-        <g class="active-route-layer" id="activeRoute-day3"></g>
-        <g class="nodes-layer">
-          <g class="map-node" data-day="2" data-node-id="princeHotel">
-            <circle cx="116" cy="374" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <polygon points="116,362 128,374 116,386 104,374" fill="#FFFFFF" stroke="#346978" stroke-width="2.8"/><circle cx="116" cy="374" r="3.8" fill="#346978"/>
-            <text x="116" y="402" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">大津王子大飯店</text>
-            <text x="116" y="402" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">大津王子大飯店</text>
-            <text x="116" y="417" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">湖西南岸出發</text>
-            <text x="116" y="417" text-anchor="middle" font-size="11.5" fill="#66706B">湖西南岸出發</text>
-          </g>
-        
-          <g class="map-node" data-day="2" data-node-id="otsuSta">
-            <circle cx="188" cy="408" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="178" y="398" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="188" cy="408" r="4" fill="#274156"/>
-            <text x="202" y="414" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 大津站</text>
-            <text x="202" y="414" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">JR 大津站</text>
-            <text x="202" y="429" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">JR 琵琶湖線樞紐</text>
-            <text x="202" y="429" text-anchor="start" font-size="11.5" fill="#66706B">JR 琵琶湖線樞紐</text>
-          </g>
-        
-          <g class="map-node" data-day="2" data-node-id="moriyamaSta">
-            <circle cx="344" cy="292" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="334" y="282" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="344" cy="292" r="4" fill="#274156"/>
-            <text x="360" y="298" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 守山站</text>
-            <text x="360" y="298" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">JR 守山站</text>
-            <text x="360" y="313" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">轉乘計程車赴館</text>
-            <text x="360" y="313" text-anchor="start" font-size="11.5" fill="#66706B">轉乘計程車赴館</text>
-          </g>
-        
-          <g class="map-node" data-day="2" data-node-id="sagawa">
-            <circle cx="258" cy="196" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="258" cy="196" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="258" cy="196" r="3.6" fill="#3D7058"/>
-            <text x="243" y="200" text-anchor="end" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">佐川美術館</text>
-            <text x="243" y="200" text-anchor="end" font-size="13.5" font-weight="700" fill="#181F1C">佐川美術館</text>
-            <text x="243" y="215" text-anchor="end" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">09:30–17:00 開館</text>
-            <text x="243" y="215" text-anchor="end" font-size="11.5" fill="#66706B">09:30–17:00 開館</text>
-          </g>
-        
-          <g class="map-node" data-day="2" data-node-id="hachimanbori">
-            <circle cx="406" cy="82" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="406" cy="82" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="406" cy="82" r="3.6" fill="#3D7058"/>
-            <text x="390" y="86" text-anchor="end" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">八幡堀水鄉・近江八幡</text>
-            <text x="390" y="86" text-anchor="end" font-size="13.5" font-weight="700" fill="#181F1C">八幡堀水鄉・近江八幡</text>
-            <text x="390" y="101" text-anchor="end" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">新町通・日牟禮八幡宮</text>
-            <text x="390" y="101" text-anchor="end" font-size="11.5" fill="#66706B">新町通・日牟禮八幡宮</text>
-          </g>
-        
-          <g class="map-node" data-day="2" data-node-id="omiSta">
-            <circle cx="496" cy="182" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="486" y="172" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="496" cy="182" r="4" fill="#274156"/>
-            <text x="510" y="188" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 近江八幡站</text>
-            <text x="510" y="188" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">JR 近江八幡站</text>
-            <text x="510" y="203" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">16:00 搭新快速返大津</text>
-            <text x="510" y="203" text-anchor="start" font-size="11.5" fill="#66706B">16:00 搭新快速返大津</text>
-          </g>
-        
-          <g class="map-node" data-day="2" data-node-id="kanekichi">
-            <circle cx="224" cy="336" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="224" cy="336" r="9.5" fill="#FFF8EE" stroke="#B07D3A" stroke-width="2.8"/><circle cx="224" cy="336" r="3.6" fill="#B07D3A"/>
-            <text x="238" y="340" text-anchor="start" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">かね吉 Kanekichi</text>
-            <text x="238" y="340" text-anchor="start" font-size="13.5" font-weight="700" fill="#181F1C">かね吉 Kanekichi</text>
-            <text x="238" y="355" text-anchor="start" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">JR 膳所站周邊</text>
-            <text x="238" y="355" text-anchor="start" font-size="11.5" fill="#66706B">JR 膳所站周邊</text>
-          </g>
-        </g>
-        
-          <g class="no-js-ambient-mover">
-            <circle r="11" fill="#1F364A" stroke="#FFFFFF" stroke-width="2.4">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 116 374 Q 146 398 188 408 L 188 408 Q 280 366 344 292 L 344 292 Q 310 228 258 196 L 258 196 Q 314 118 406 82 L 406 82 Q 468 118 496 182 L 496 182 Q 420 345 188 408 L 188 408 Q 146 398 116 374 L 116 374 Q 168 342 224 336"/>
-            </circle>
-            <circle r="4" fill="#E5C38F">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 116 374 Q 146 398 188 408 L 188 408 Q 280 366 344 292 L 344 292 Q 310 228 258 196 L 258 196 Q 314 118 406 82 L 406 82 Q 468 118 496 182 L 496 182 Q 420 345 188 408 L 188 408 Q 146 398 116 374 L 116 374 Q 168 342 224 336"/>
-            </circle>
-          </g>
-        
-        <g class="vehicle-layer" id="vehicleLayer-day3"></g>
-      </svg>
-    
-            </div>
-
-            <div class="mini-hud" id="hud-day3">
-              <div class="mini-hud-top">
-                <span class="mini-hud-target" id="hudTitle-day3">09:30–10:25｜大津 ➔ 佐川美術館（守山轉乘直達）</span>
-                <span class="mini-hud-state arrived" id="hudStatus-day3">起點就緒</span>
-              </div>
-              <div class="mini-progress-bar">
-                <div class="mini-progress-fill" id="hudProgress-day3"></div>
-              </div>
-            </div>
-
-            <div class="map-legend-bar">
-              <span class="legend-item"><span class="legend-line" style="background:#274156;"></span>特急</span>
-              <span class="legend-item"><span class="legend-line" style="background:#346978;"></span>JR</span>
-              <span class="legend-item"><span class="legend-line" style="background:#3D7058;"></span>接駁車</span>
-              <span class="legend-item"><span class="legend-line" style="background:#B07D3A;"></span>計程車</span>
-              <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #9E523F;height:0;"></span>徒步</span>
-            </div>
-          </section>
-
-          <!-- Right: Stepper Timeline (Zero Heavy Cards!) -->
-          <section class="timeline-panel">
-            <div class="day-brief-text">
-              <div><strong>當日主軸：</strong>現代水庭美學・近江八幡＆八幡堀白壁運河・百年獨立包廂近江牛</div>
-              <div><strong>預估交通費：</strong>JR ¥840 ＋ 計程車約 ¥9,700–¥10,700（美術館至八幡堀若改搭 JR 轉乘可省約 ¥3,000）</div>
-              <div><strong>氣候提醒：</strong>湖東 16:00 後日照驟降且風勢偏冷，16:00 結束散策返大津最為舒適。</div>
-            </div>
-
-            <ol class="stepper-list">
-              
-              <div class="step-leg-connector">
-                <span>🚌</span>
-                <span>接駁車至大津站 ➔ JR 新快速至守山（15分 ¥330）➔ 計程車直達（18分 約¥2,800）</span>
-              </div>
-            
-          <li class="step-node-row active" data-day="2" data-step-idx="0">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">09:30–10:25</span>
-              <span class="step-title-text">大津 ➔ 佐川美術館（守山轉乘直達）</span>
-              <div class="step-badges-group"><span class="micro-pill loc">週三正常開館</span><span class="micro-pill warn">官網預約票券</span></div>
-            </div>
-            <div class="step-subtitle-snippet">由大津站搭 JR 琵琶湖線新快速北上至守山站（15 分鐘）。自守山站轉乘計程車直達佐川美術館（約 18 分鐘），省去冬季寒風候車與公車繞行時間。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>館內展廳與水庭散策（約 1 小時 50 分）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="2" data-step-idx="1">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">10:25–12:15</span>
-              <span class="step-title-text">佐川美術館 靜賞</span>
-              <div class="step-badges-group"><span class="micro-pill loc">09:30–17:00</span><span class="micro-pill warn">大 CAPCOM 展檔期</span></div>
-            </div>
-            <div class="step-subtitle-snippet">週三 09:30–17:00 正常開館（最後入館 16:30）。館體彷彿飄浮於靜止水庭之上，展示平山郁夫繪畫、佐藤忠良雕塑與樂吉左衛門茶室空間。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚕</span>
-                <span>計程車沿湖岸道路直達八幡堀（20–25 分｜約 ¥4,500–¥5,500）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="2" data-step-idx="2">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">12:15–13:50</span>
-              <span class="step-title-text">直達八幡堀 ＆ 午餐：八幡堀周邊地方料理</span>
-              <div class="step-badges-group"><span class="micro-pill loc">直達免轉乘</span></div>
-            </div>
-            <div class="step-subtitle-snippet">由佐川美術館搭計程車沿琵琶湖岸道路直達八幡堀（僅 20–25 分鐘），免去回守山站轉乘 JR 與公車的耗時折騰。抵八幡堀後於周邊古民家和食、手打蕎麥或輕食咖啡館悠閒用午餐。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚶</span>
-                <span>八幡堀、新町通與八幡宮區內徒步散策（¥0）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="2" data-step-idx="3">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">13:50–16:00</span>
-              <span class="step-title-text">近江八幡 ＆ 八幡堀水鄉散策</span>
-              <div class="step-badges-group"><span class="micro-pill loc">白壁運河冬景</span><span class="micro-pill loc">纜車營業至 17:00</span></div>
-            </div>
-            <div class="step-subtitle-snippet">依序漫步白壁土藏與石垣交織的八幡堀運河下層石板路、近江商人古宅保存區「新町通」（舊西川家住宅開放至 16:30、週三正常開館）與日牟禮八幡宮；若有興致登高俯瞰琵琶湖，可順搭一旁的八幡山纜車（營業至 17:00，車程 4 分鐘）。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚕</span>
-                <span>計程車至近江八幡站（8分 約¥1,100）➔ JR 新快速返大津（20分 ¥510）➔ 飯店接駁車</span>
-              </div>
-            
-          <li class="step-node-row" data-day="2" data-step-idx="4">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">16:00–16:50</span>
-              <span class="step-title-text">返回大津・回 Lake Floor 客房稍作歇息</span>
-              <div class="step-badges-group"><span class="micro-pill loc">JR 20分 ¥510</span></div>
-            </div>
-            <div class="step-subtitle-snippet">湖東 16:00 後轉冷，自八幡堀搭計程車至 JR 近江八幡站（約 8 分鐘），搭乘 JR 新快速返大津站（20 分鐘），轉乘免費接駁車回房歇息整裝約 1 小時，不急著直接赴晚餐。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚕</span>
-                <span>自飯店搭計程車前往 JR 膳所站周邊（6 分｜來回約 ¥1,800）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="2" data-step-idx="5">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">18:00–20:00</span>
-              <span class="step-title-text">晚餐：近江牛 かね吉（Kanekichi）百年壽喜燒</span>
-              <div class="step-badges-group"><span class="micro-pill food">Tabelog 3.6+</span><span class="micro-pill warn">完全預約制</span></div>
-            </div>
-            <div class="step-subtitle-snippet">創業逾百年的近江牛老鋪。全席為獨立包廂（個室），以傳統秘醬慢烹頂級霜降近江牛，搭配滋賀近江米，靜謐私密（人均約 ¥10,000–¥15,000）。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-            </ol>
-          </section>
-        </div>
-      </div>
-    
-      <div class="day-workspace" id="panel-day4" data-day-idx="3">
-        <div class="workspace-split">
-          <!-- Left: Sticky Map Viewport -->
-          <section class="map-box" id="mapBox-day4">
-            <div class="map-header">
-              <span class="map-header-title">Day 4｜大津王子 ➔ 三井寺 ➔ うなぎ たけ ➔ 京都 ➔ 關西機場</span>
-              <span class="meta-tag highlight" id="counter-day4">第 1 / 4 站</span>
-            </div>
-
-            <div class="playback-strip js-only-controls">
-              <button class="ctrl-btn play play-btn" id="playBtn-day4" data-day="3" type="button">▶ 自動播放</button>
-              <button class="ctrl-btn prev-btn" data-day="3" type="button">⏮ 上一站</button>
-              <button class="ctrl-btn next-btn" data-day="3" type="button">⏭ 下一站</button>
-              <button class="ctrl-btn reset-btn" data-day="3" type="button">↺ 重置</button>
-              <div class="speed-pills">
-                <span>步調:</span>
-                <button class="spd-btn active" data-speed="1" type="button">1x</button>
-                <button class="spd-btn" data-speed="1.8" type="button">1.8x</button>
-              </div>
-            </div>
-
-            <div class="map-canvas-wrap">
-              
-      <svg class="schematic-svg" id="svg-day4" viewBox="0 0 640 460" width="640" height="460" role="img" aria-label="Day 4｜大津王子 ➔ 三井寺 ➔ うなぎ たけ ➔ 京都 ➔ 關西機場">
-        <defs>
-          <filter id="softShadow-day4" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#181F1C" flood-opacity="0.2"/>
-          </filter>
-        </defs>
-        <g class="backdrop-layer"><line x1="40" y1="0" x2="40" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="100" y1="0" x2="100" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="160" y1="0" x2="160" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="220" y1="0" x2="220" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="280" y1="0" x2="280" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="340" y1="0" x2="340" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="400" y1="0" x2="400" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="460" y1="0" x2="460" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="520" y1="0" x2="520" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="580" y1="0" x2="580" y2="460" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="40" x2="640" y2="40" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="100" x2="640" y2="100" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="160" x2="640" y2="160" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="220" x2="640" y2="220" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="280" x2="640" y2="280" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="340" x2="640" y2="340" stroke="#EFECE4" stroke-width="1"/>
-<line x1="0" y1="400" x2="640" y2="400" stroke="#EFECE4" stroke-width="1"/>
-
-      <g transform="translate(596, 40)">
-        <circle cx="0" cy="0" r="17" fill="#FFFFFF" stroke="#D4CEC2" stroke-width="1.2"/>
-        <polygon points="0,-12 4,0 0,-3 -4,0" fill="#274156"/>
-        <polygon points="0,12 4,0 0,3 -4,0" fill="#C8C1B4"/>
-        <text x="0" y="-19" text-anchor="middle" font-size="11" font-weight="700" fill="#274156">N</text>
-      </g>
-    
-
-          <path d="M 480,18 L 640,18 L 640,210 C 575,205 540,188 518,162 C 495,134 495,70 480,18 Z" fill="#DCEAEF" stroke="#A7CAD6" stroke-width="1.5"/>
-          <path d="M 0,310 C 75,322 145,355 182,460 L 0,460 Z" fill="#E2ECF0" stroke="#B4CFD9" stroke-width="1.4"/>
-          <text x="568" y="98" text-anchor="middle" font-size="15" fill="#588696" font-weight="600">琵琶湖</text>
-          <text x="64" y="432" text-anchor="middle" font-size="12.5" fill="#6A8F9E" font-weight="600">大阪灣</text>
-          <text x="356" y="318" text-anchor="middle" font-size="12" fill="#7E837E" font-weight="600">京都 ➔ 關西機場（HARUKA 80分）</text>
-        </g>
-        <g class="base-routes-layer"><path d="M 522 174 Q 498 108 432 84" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 522 174 Q 498 108 432 84" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 432 84 Q 420 152 438 210" fill="none" stroke="#B07D3A" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 432 84 Q 420 152 438 210" fill="none" stroke="#B07D3A" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 438 210 Q 358 226 274 256" fill="none" stroke="#346978" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 438 210 Q 358 226 274 256" fill="none" stroke="#346978" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/><path d="M 274 256 Q 180 294 112 374" fill="none" stroke="#274156" stroke-width="3" opacity="0.32" stroke-linecap="round"/><path class="css-flow-route" d="M 274 256 Q 180 294 112 374" fill="none" stroke="#274156" stroke-width="2.6" stroke-dasharray="10 6" stroke-linecap="round"/></g>
-        <g class="active-route-layer" id="activeRoute-day4"></g>
-        <g class="nodes-layer">
-          <g class="map-node" data-day="3" data-node-id="princeHotel">
-            <circle cx="522" cy="174" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <polygon points="522,162 534,174 522,186 510,174" fill="#FFFFFF" stroke="#346978" stroke-width="2.8"/><circle cx="522" cy="174" r="3.8" fill="#346978"/>
-            <text x="522" y="202" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">大津王子大飯店</text>
-            <text x="522" y="202" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">大津王子大飯店</text>
-            <text x="522" y="217" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">09:30 退房寄行李</text>
-            <text x="522" y="217" text-anchor="middle" font-size="11.5" fill="#66706B">09:30 退房寄行李</text>
-          </g>
-        
-          <g class="map-node" data-day="3" data-node-id="miidera">
-            <circle cx="432" cy="84" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="432" cy="84" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="432" cy="84" r="3.6" fill="#3D7058"/>
-            <text x="432" y="66" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">三井寺（園城寺）</text>
-            <text x="432" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">三井寺（園城寺）</text>
-            <text x="432" y="81" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">09:00–16:30 開放</text>
-            <text x="432" y="81" text-anchor="middle" font-size="11.5" fill="#66706B">09:00–16:30 開放</text>
-          </g>
-        
-          <g class="map-node" data-day="3" data-node-id="otsuLunch">
-            <circle cx="438" cy="210" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <circle cx="438" cy="210" r="9.5" fill="#FFF8EE" stroke="#B07D3A" stroke-width="2.8"/><circle cx="438" cy="210" r="3.6" fill="#B07D3A"/>
-            <text x="424" y="214" text-anchor="end" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">う那ぎ 串焼き たけ</text>
-            <text x="424" y="214" text-anchor="end" font-size="13.5" font-weight="700" fill="#181F1C">う那ぎ 串焼き たけ</text>
-            <text x="424" y="229" text-anchor="end" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">JR 大津站步行 4 分</text>
-            <text x="424" y="229" text-anchor="end" font-size="11.5" fill="#66706B">JR 大津站步行 4 分</text>
-          </g>
-        
-          <g class="map-node" data-day="3" data-node-id="kyotoSta">
-            <circle cx="274" cy="256" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="264" y="246" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="274" cy="256" r="4" fill="#274156"/>
-            <text x="274" y="238" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">JR 京都站</text>
-            <text x="274" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">JR 京都站</text>
-            <text x="274" y="253" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">30號月台轉 HARUKA</text>
-            <text x="274" y="253" text-anchor="middle" font-size="11.5" fill="#66706B">30號月台轉 HARUKA</text>
-          </g>
-        
-          <g class="map-node" data-day="3" data-node-id="kix">
-            <circle cx="112" cy="374" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>
-            <rect x="102" y="364" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="112" cy="374" r="4" fill="#274156"/>
-            <text x="112" y="402" text-anchor="middle" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">關西國際機場 T1</text>
-            <text x="112" y="402" text-anchor="middle" font-size="13.5" font-weight="700" fill="#181F1C">關西國際機場 T1</text>
-            <text x="112" y="417" text-anchor="middle" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">CI173 19:00 起飛</text>
-            <text x="112" y="417" text-anchor="middle" font-size="11.5" fill="#66706B">CI173 19:00 起飛</text>
-          </g>
-        </g>
-        
-          <g class="no-js-ambient-mover">
-            <circle r="11" fill="#1F364A" stroke="#FFFFFF" stroke-width="2.4">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 522 174 Q 498 108 432 84 L 432 84 Q 420 152 438 210 L 438 210 Q 358 226 274 256 L 274 256 Q 180 294 112 374"/>
-            </circle>
-            <circle r="4" fill="#E5C38F">
-              <animateMotion dur="12s" repeatCount="indefinite" path="M 522 174 Q 498 108 432 84 L 432 84 Q 420 152 438 210 L 438 210 Q 358 226 274 256 L 274 256 Q 180 294 112 374"/>
-            </circle>
-          </g>
-        
-        <g class="vehicle-layer" id="vehicleLayer-day4"></g>
-      </svg>
-    
-            </div>
-
-            <div class="mini-hud" id="hud-day4">
-              <div class="mini-hud-top">
-                <span class="mini-hud-target" id="hudTitle-day4">09:30–11:15｜退房寄行李 ＆ 國寶 三井寺（園城寺）</span>
-                <span class="mini-hud-state arrived" id="hudStatus-day4">起點就緒</span>
-              </div>
-              <div class="mini-progress-bar">
-                <div class="mini-progress-fill" id="hudProgress-day4"></div>
-              </div>
-            </div>
-
-            <div class="map-legend-bar">
-              <span class="legend-item"><span class="legend-line" style="background:#274156;"></span>特急</span>
-              <span class="legend-item"><span class="legend-line" style="background:#346978;"></span>JR</span>
-              <span class="legend-item"><span class="legend-line" style="background:#3D7058;"></span>接駁車</span>
-              <span class="legend-item"><span class="legend-line" style="background:#B07D3A;"></span>計程車</span>
-              <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #9E523F;height:0;"></span>徒步</span>
-            </div>
-          </section>
-
-          <!-- Right: Stepper Timeline (Zero Heavy Cards!) -->
-          <section class="timeline-panel">
-            <div class="day-brief-text">
-              <div><strong>當日主軸：</strong>湖畔古剎靜心・大津站前炭烤鰻魚・特急直奔關西機場</div>
-              <div><strong>預估交通費：</strong>計程車約 ¥2,000 ＋ JR 大津至京都 ¥200 ＋ HARUKA ¥3,640</div>
-              <div><strong>氣候提醒：</strong>預留 3 小時機場緩衝（15:50 抵關空，19:00 CI173 起飛）。</div>
-            </div>
-
-            <ol class="stepper-list">
-              
-              <div class="step-leg-connector">
-                <span>🚕</span>
-                <span>自飯店搭計程車直達三井寺（10 分｜約 ¥1,000）</span>
-              </div>
-            
-          <li class="step-node-row active" data-day="3" data-step-idx="0">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">09:30–11:15</span>
-              <span class="step-title-text">退房寄行李 ＆ 國寶 三井寺（園城寺）</span>
-              <div class="step-badges-group"><span class="micro-pill loc">09:00–16:30</span><span class="micro-pill loc">琵琶湖全景</span></div>
-            </div>
-            <div class="step-subtitle-snippet">辦理退房並將大件行李寄放於大津站置物櫃或飯店。搭計程車前往天台宗寺門宗總本山「三井寺」，境內遼闊清幽，觀音堂可居高俯瞰大津市區與琵琶湖壯闊冬景。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚕</span>
-                <span>自三井寺搭計程車下山至大津站前（8–10 分｜約 ¥1,000）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="3" data-step-idx="1">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">11:30–13:00</span>
-              <span class="step-title-text">午餐：うなぎ 串焼き たけ（JR 大津站前鰻魚名店）</span>
-              <div class="step-badges-group"><span class="micro-pill loc">11:00–14:00</span><span class="micro-pill loc">週四正常營業</span></div>
-            </div>
-            <div class="step-subtitle-snippet">下山享用在地商務客與網友評價極高的關西風炭烤鰻魚飯，外酥內嫩、份量紮實（人均約 ¥3,500–¥5,000），用餐後步行 4 分鐘即抵 JR 大津站，動線最順且不踩雷。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚆</span>
-                <span>JR 琵琶湖線新快速往西（9 分｜¥200）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="3" data-step-idx="2">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">13:45–14:10</span>
-              <span class="step-title-text">JR 琵琶湖線新快速 返回京都站</span>
-              <div class="step-badges-group"><span class="micro-pill loc">車程 9 分 ¥200</span></div>
-            </div>
-            <div class="step-subtitle-snippet">取回行李後，於大津站搭乘 JR 琵琶湖線新快速，僅 9 分鐘即抵京都站，站內留有 20 分鐘緩衝，從容前往 30 號月台轉乘特急 HARUKA。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-              <div class="step-leg-connector">
-                <span>🚄</span>
-                <span>京都站 30 號月台轉乘 ➔ 特急 HARUKA 直達關西機場（80 分｜¥3,640）</span>
-              </div>
-            
-          <li class="step-node-row" data-day="3" data-step-idx="3">
-            <span class="step-dot"></span>
-            <div class="step-row-main">
-              <span class="step-time-badge">14:30–19:00</span>
-              <span class="step-title-text">特急 HARUKA 赴關西機場 ➔ 華航 CI173 返台</span>
-              <div class="step-badges-group"><span class="micro-pill loc">HARUKA ¥3,640</span><span class="micro-pill loc">CI173 19:00 起飛</span></div>
-            </div>
-            <div class="step-subtitle-snippet">搭乘 14:30 特急 HARUKA（約 15:50 抵關空），從容辦理華航 CI173 報到與行李託運，有充裕時間免稅採買或至貴賓室休憩。</div>
-            <div class="step-expand-hint">查看詳情與備忘 ➔</div>
-          </li>
-        
-            </ol>
-          </section>
-        </div>
-      </div>
-    
+    <main class="days-container" id="daysContainer">
+      <!-- 每日行程與地圖（由內部腳本自動根據完整資料結構生成） -->
     </main>
 
-    <!-- Compact Clean Backup Table Section (No Heavy Card Grids!) -->
     <section class="backup-wrapper" id="backupWrapper">
       <details open>
         <summary>
@@ -1852,101 +437,167 @@
             </tr>
           </thead>
           <tbody>
-            
-      <tr data-bcat="street">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">商店街</span></td>
-        <td style="font-weight:600;white-space:nowrap;">寺町京極 ＋ 新京極商店街</td>
-        <td style="color:var(--ink-secondary);">京都市中心四條河原町周邊</td>
-        <td style="color:var(--ink-secondary);">備案原因：已依需求自主行程移除，列入備案；若臨時想逛熱鬧街區可隨時搭計程車前往。</td>
-      </tr>
-    
-      <tr data-bcat="culture">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">古剎餐飲</span></td>
-        <td style="font-weight:600;white-space:nowrap;">西本願寺</td>
-        <td style="color:var(--ink-secondary);">京都站西北側・距東本願寺徒步約 10 分鐘</td>
-        <td style="color:var(--ink-secondary);">備案原因：12/15 清晨已排定東本願寺，若當日體力與時間有餘裕可順遊，否則留待下次。</td>
-      </tr>
-    
-      <tr data-bcat="street">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">商店街</span></td>
-        <td style="font-weight:600;white-space:nowrap;">三條會商店街</td>
-        <td style="color:var(--ink-secondary);">JR 嵯峨野線二條站步行 5 分鐘（全長 800 公尺）</td>
-        <td style="color:var(--ink-secondary);">備案原因：本次商店街已選定寺町京極與新京極，三條會留作喜愛在地生活感的備選。</td>
-      </tr>
-    
-      <tr data-bcat="street">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">商店街</span></td>
-        <td style="font-weight:600;white-space:nowrap;">出町桝形商店街 ＆ 出町雙葉</td>
-        <td style="color:var(--ink-secondary);">鴨川三角洲旁（京阪出町柳站步行 5 分）</td>
-        <td style="color:var(--ink-secondary);">備案原因：12/15（週二）適逢出町雙葉固定公休日，且位置偏北，故收入備案。</td>
-      </tr>
-    
-      <tr data-bcat="shop">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">採買門市</span></td>
-        <td style="font-weight:600;white-space:nowrap;">STEP SPORTS 京都店</td>
-        <td style="color:var(--ink-secondary);">四條河原町周邊（鄰近寺町京極・新京極）</td>
-        <td style="color:var(--ink-secondary);">備案原因：若 12/14 在 Xebio 未買到滿意鞋款，可作備選。</td>
-      </tr>
-    
-      <tr data-bcat="shop">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">採買門市</span></td>
-        <td style="font-weight:600;white-space:nowrap;">ASICS WALKING 四條寺町店</td>
-        <td style="color:var(--ink-secondary);">寺町京極商店街內（11:00–19:30）</td>
-        <td style="color:var(--ink-secondary);">備案原因：已依需求移出主行程，列為備選。</td>
-      </tr>
-    
-      <tr data-bcat="shop">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">採買門市</span></td>
-        <td style="font-weight:600;white-space:nowrap;">Montbell 京都店（四條河原町區）</td>
-        <td style="color:var(--ink-secondary);">京都市中京區四條河原町周邊</td>
-        <td style="color:var(--ink-secondary);">備案原因：主行程鎖定 AEON MALL 內的 Montbell 京都站前店；若遇缺碼可作調貨備選。</td>
-      </tr>
-    
-      <tr data-bcat="culture">
-        <td style="white-space:nowrap;"><span class="micro-pill loc">古剎餐飲</span></td>
-        <td style="font-weight:600;white-space:nowrap;">逢坂山かねよ「本店（庭園料亭）」</td>
-        <td style="color:var(--ink-secondary);">滋賀縣大津市大谷町（京阪大谷站旁）</td>
-        <td style="color:var(--ink-secondary);">備案原因：本店固定每週四公休（12/17 無法入內）；當日主行程已改選 JR 大津站前「うなぎ 串焼き たけ」，若仍想嚐玉子燒鰻魚飯可改去週四營業之「餐廳部」。</td>
-      </tr>
-    
+            <tr data-bcat="street">
+              <td><span class="micro-pill loc">商店街</span></td>
+              <td style="font-weight:600;">寺町京極 ＋ 新京極商店街</td>
+              <td>京都市中心四條河原町周邊</td>
+              <td>大型拱廊商圈，已移入備案；若臨時想逛熱鬧街區可隨時搭計程車前往。</td>
+            </tr>
+            <tr data-bcat="culture">
+              <td><span class="micro-pill loc">古剎餐飲</span></td>
+              <td style="font-weight:600;">西本願寺</td>
+              <td>京都站西北側・步行約 10 分</td>
+              <td>世界遺產，冬季清晨 05:30 開放。12/15 清晨東本願寺參拜完時間充裕可順遊。</td>
+            </tr>
+            <tr data-bcat="street">
+              <td><span class="micro-pill loc">商店街</span></td>
+              <td style="font-weight:600;">三條會商店街</td>
+              <td>JR 嵯峨野線二條站步行 5 分</td>
+              <td>京都最長生活感拱廊商店街（800m），百年老舖與咖啡並存。</td>
+            </tr>
+            <tr data-bcat="street">
+              <td><span class="micro-pill loc">商店街</span></td>
+              <td style="font-weight:600;">出町桝形商店街 ＆ 出町雙葉</td>
+              <td>鴨川三角洲旁・出町柳站步行 5 分</td>
+              <td>昭和下町老街；人氣豆餅名店出町雙葉週二公休，故收入備案。</td>
+            </tr>
+            <tr data-bcat="shop">
+              <td><span class="micro-pill loc">採買門市</span></td>
+              <td style="font-weight:600;">STEP SPORTS 京都店</td>
+              <td>四條河原町周邊（近寺町京極）</td>
+              <td>大型跑鞋專門店（免稅），若 12/14 在 Xebio 未挑到理想跑鞋款式可作備選。</td>
+            </tr>
+            <tr data-bcat="shop">
+              <td><span class="micro-pill loc">採買門市</span></td>
+              <td style="font-weight:600;">ASICS WALKING 四條寺町店</td>
+              <td>寺町京極商店街內（11:00–19:30）</td>
+              <td>路面直營專門店（3D 足測），已移出主行程，列為備選。</td>
+            </tr>
+            <tr data-bcat="shop">
+              <td><span class="micro-pill loc">採買門市</span></td>
+              <td style="font-weight:600;">Montbell 京都店（四條河原町）</td>
+              <td>京都市中京區四條河原町周邊</td>
+              <td>市區獨立門市，若京都站前店缺碼可作調貨備選。</td>
+            </tr>
+            <tr data-bcat="culture">
+              <td><span class="micro-pill loc">古剎餐飲</span></td>
+              <td style="font-weight:600;">逢坂山かねよ 本店（庭園料亭）</td>
+              <td>滋賀縣大津市大谷町（京阪大谷站旁）</td>
+              <td>百年庭園鰻魚料亭，固定週四公休（12/17 無法入內），主行程改選站前「うなぎ たけ」。</td>
+            </tr>
           </tbody>
         </table>
       </details>
     </section>
 
-    <!-- Bottom Reference Notes -->
     <aside class="compact-ref-box">
       <strong>行前核心提醒：</strong>
       12/14 站南採買與劇場全程步行無轉乘；12/15 晨參後 10:20 直接搭 JR 新快速移宿大津，完全省去市區折返；12/16 佐川美術館搭計程車沿湖岸直達八幡堀（約 20 分鐘）；12/17 午餐選大津站前「うなぎ たけ」，下午 14:30 特急 HARUKA 赴關空搭乘 CI173。
     </aside>
-
-    <!-- Progressive Disclosure Bottom Sheet (Modal/Drawer for Detail Viewing) -->
-    <div class="detail-overlay" id="detailOverlay">
-      <div class="detail-sheet" id="detailSheet">
-        <div class="sheet-handle-bar"></div>
-        <div class="sheet-top">
-          <div>
-            <div class="sheet-time" id="sheetTime">時間</div>
-            <div class="sheet-title" id="sheetTitle">地點名稱</div>
-          </div>
-          <button class="sheet-close-btn" id="sheetCloseBtn" type="button">關閉 ✕</button>
-        </div>
-        <div class="sheet-pos" id="sheetPos">📍 地點位置</div>
-        <div class="sheet-desc" id="sheetDesc">詳細描述文字</div>
-        <div class="sheet-tip-box" id="sheetTip">小提醒</div>
-        <div class="sheet-transit-info" id="sheetTransit">轉乘資訊</div>
-      </div>
-    </div>
   </div>
 
   <script>
     (function () {
       document.documentElement.classList.add("js-enabled");
 
-      var MODE_CONFIG = {"haruka": {"label": "特急 HARUKA", "icon": "🚄", "color": "#274156", "dash": "", "width": 4}, "jr": {"label": "JR 鐵道", "icon": "🚆", "color": "#346978", "dash": "", "width": 3.6}, "bus": {"label": "接駁／巴士", "icon": "🚌", "color": "#3D7058", "dash": "", "width": 3.2}, "taxi": {"label": "計程車", "icon": "🚕", "color": "#B07D3A", "dash": "", "width": 3.2}, "walk": {"label": "徒步", "icon": "🚶", "color": "#9E523F", "dash": "6 5", "width": 2.8}};
-      var ITINERARY = [{"id": "day1", "tabDate": "Day 1｜12/14 (一)", "tabTitle": "站南採買・晚場劇場", "tabMeta": "交通費約 ¥3,640", "mapTitle": "Day 1｜關西機場 ➔ 飯店 ➔ AEON 3F ➔ DX東寺末場 ➔ 東洋亭", "mapSubtitle": "放完行李先逛 Montbell 京都站前店與 Xebio，全程京都站南側步行 5–10 分鐘圈", "summary": {"theme": "抵達京都・AEON 3F 裝備採買・DX東寺末場・百年洋食東洋亭", "cost": "HARUKA 指定席 ¥3,640（京都市區全行程步行 ¥0）", "weather": "12 月中旬傍晚約 5–8°C，室內商場暖氣足，建議洋蔥式穿搭。"}, "backdrop": "kyoto", "nodes": {"kix": {"x": 90, "y": 392, "name": "關西機場 T1", "sub": "CI152 13:20 抵", "type": "hub", "lx": 0, "ly": 30, "anchor": "middle"}, "kyotoSta": {"x": 325, "y": 186, "name": "JR 京都站", "sub": "交通核心樞紐", "type": "hub", "lx": 0, "ly": -22, "anchor": "middle"}, "hotelKyoto": {"x": 468, "y": 134, "name": "三井花園飯店", "sub": "烏丸口東側 3分", "type": "hotel", "lx": 14, "ly": 4, "anchor": "start"}, "aeon": {"x": 348, "y": 328, "name": "AEON MALL 3F", "sub": "Montbell・Xebio", "type": "spot", "lx": 16, "ly": 4, "anchor": "start"}, "dxtoji": {"x": 205, "y": 386, "name": "DX東寺劇場", "sub": "末場 18:00–19:50", "type": "spot", "lx": -14, "ly": 4, "anchor": "end"}, "miyako": {"x": 432, "y": 248, "name": "近鐵名店街", "sub": "東洋亭（LO 21:00）", "type": "dining", "lx": 16, "ly": 4, "anchor": "start"}}, "steps": [{"time": "13:20–14:15", "title": "抵達關西國際機場（CI152）", "nodeId": "kix", "category": "航班", "pos": "大阪府泉佐野市・京都西南方約 100 公里", "desc": "華航 CI152（09:45 桃園起飛）於 13:20 降落關西機場第一航廈，辦理入境通關與提領託運行李。", "tip": "事先備妥 Visit Japan Web QR Code，可順利銜接 14:44 發車的特急 HARUKA。", "badges": [{"text": "CI152 抵達", "cls": "badge-loc"}], "transitFromPrev": null}, {"time": "14:44–16:04", "title": "特急 HARUKA 直達 JR 京都站", "nodeId": "kyotoSta", "category": "交通", "pos": "京都市下京區・本次京都行程中心軸", "desc": "免換車直達京都站，車程約 80 分鐘，車廂寬敞且行李置放便利，是講求舒適與時間效率的首選。", "tip": "建議劃指定席（約 ¥3,640），抵達後由「烏丸中央口」出站最靠近飯店。", "badges": [{"text": "指定席 ¥3,640", "cls": "badge-cat"}], "transitFromPrev": {"summary": "特急 HARUKA 直達（80 分｜約 ¥3,640）", "legs": [{"from": "kix", "to": "kyotoSta", "mode": "haruka", "label": "特急 HARUKA（80分・¥3,640）", "ctrl": [175, 240]}]}}, {"time": "16:15–16:30", "title": "入住 三井花園飯店京都站前", "nodeId": "hotelKyoto", "category": "住宿", "pos": "京都站烏丸中央口東側・徒步 3 分鐘", "desc": "辦理入住手續並安置大件行李，卸下旅途負重，輕鬆步行前往車站南側開始採買。", "tip": "東本願寺已安排於明日上午，今日全程集中於京都站南側，不需搭車奔波。", "badges": [{"text": "Check-in", "cls": "badge-loc"}], "transitFromPrev": {"summary": "出烏丸中央口徒步（3 分｜¥0）", "legs": [{"from": "kyotoSta", "to": "hotelKyoto", "mode": "walk", "label": "徒步至飯店（3分）", "ctrl": [398, 152]}]}}, {"time": "16:40–18:10", "title": "AEON MALL KYOTO 3F（Montbell ＆ Xebio）", "nodeId": "aeon", "category": "購物", "pos": "京都站八條口正南側・Sakura 館 3F ＆ Kaede 館 3F", "desc": "放完行李首站直奔 AEON MALL 3F。兩館三樓相通，一次逛齊 Montbell 京都站前店（Sakura 館 3F）與大型綜合運動賣場 Super Sports Xebio（Kaede 館 3F），從容挑選戶外裝備與 ASICS 鞋款並辦理退稅。", "tip": "營業 10:00–21:00；若採買提袋較重，前往劇場前可順手寄放八條口置物櫃，或散場回程再補買。", "badges": [{"text": "營業至 21:00", "cls": "badge-cat"}, {"text": "兩館 3F 相通", "cls": "badge-loc"}], "transitFromPrev": {"summary": "穿越京都站至八條口南側步行（8 分｜¥0）", "legs": [{"from": "hotelKyoto", "to": "kyotoSta", "mode": "walk", "label": "步行回京都站（3分）", "ctrl": [390, 175]}, {"from": "kyotoSta", "to": "aeon", "mode": "walk", "label": "經八條口向南步行至 AEON（5分）", "ctrl": [336, 260], "transferAt": "京都站八條口"}]}}, {"time": "18:20–19:50", "title": "DX東寺劇場（第 4 回最終場）", "nodeId": "dxtoji", "category": "文化體驗", "pos": "AEON MALL 西南側・東寺旁徒步 8 分鐘", "desc": "依劇場官網表定，第 4 回（18:00–19:50）為當日最終場，採自由中途入場制。18:20 入場既能晚一點進劇場，又能完整感受關西僅存的昭和大眾舞台美學。", "tip": "純現金購票、入內嚴禁拍照與錄影；18:00 後進場享夜間優惠（詳情依當日現場公告）。", "badges": [{"text": "末場 18:00–19:50", "cls": "badge-warn"}, {"text": "純現金・禁攝影", "cls": "badge-warn"}], "transitFromPrev": {"summary": "自 AEON MALL 向西南徒步（8 分｜¥0）", "legs": [{"from": "aeon", "to": "dxtoji", "mode": "walk", "label": "徒步至東寺旁（8分）", "ctrl": [280, 380]}]}}, {"time": "20:05–21:45", "title": "晚餐：東洋亭 近鐵店 ＆ 沿途 Lawson 尋寶", "nodeId": "miyako", "category": "美食・選物", "pos": "京都站八條口近鐵名店街「Miyako-michi」", "desc": "散場後步行約 10 分鐘返八條口享用百年鋁箔漢堡排與冰鎮番茄沙拉（人均約 ¥2,500）。餐後沿八條口與烏丸口 Lawson 門市順路確認 Coleman 聯名雨衣與自動折疊傘庫存，輕鬆步行回飯店。", "tip": "營業 11:00–22:00（最後點餐 21:00）；20:05 入座已過晚餐排隊尖峰，幾乎免久候。", "badges": [{"text": "Tabelog 3.5+", "cls": "badge-tabelog"}, {"text": "LO 21:00", "cls": "badge-warn"}], "transitFromPrev": {"summary": "自劇場步行返八條口名店街（10 分｜¥0）", "legs": [{"from": "dxtoji", "to": "miyako", "mode": "walk", "label": "步行返近鐵名店街（10分）", "ctrl": [322, 305]}]}}]}, {"id": "day2", "tabDate": "Day 2｜12/15 (二)", "tabTitle": "晨參古剎・移宿大津坂本", "tabMeta": "交通費約 ¥3,100–4,300", "mapTitle": "Day 2｜東本願寺 ➔ 移宿大津王子 ➔ 比叡山坂本 ➔ 鶴喜蕎麥 ➔ 松喜屋", "mapSubtitle": "清晨參拜東本願寺，10:20 直接搭 JR 移宿大津，中午北上坂本品百年蕎麥、晚間享元祖近江牛", "summary": {"theme": "東本願寺晨參・移宿大津湖畔・坂本本家鶴喜蕎麥＆舊竹林院・松喜屋近江牛", "cost": "JR ¥680 ＋ 計程車約 ¥2,400–¥3,600（飯店接駁車免費）", "weather": "清晨京都氣溫偏低；午後琵琶湖畔與比叡山麓風大，建議穿著防風保暖外套。"}, "backdrop": "biwa-west", "nodes": {"higashi": {"x": 112, "y": 270, "name": "東本願寺", "sub": "07:30 清晨參拜", "type": "spot", "lx": -14, "ly": 4, "anchor": "end"}, "kyotoSta": {"x": 112, "y": 374, "name": "JR 京都站", "sub": "10:20 搭新快速赴大津", "type": "hub", "lx": 0, "ly": 28, "anchor": "middle"}, "otsuSta": {"x": 268, "y": 320, "name": "JR 大津站", "sub": "滋賀轉乘樞紐", "type": "hub", "lx": -8, "ly": 28, "anchor": "middle"}, "princeHotel": {"x": 382, "y": 270, "name": "大津王子大飯店", "sub": "琵琶湖南岸湖畔", "type": "hotel", "lx": 16, "ly": 4, "anchor": "start"}, "sakamotoSta": {"x": 298, "y": 124, "name": "比叡山坂本站", "sub": "JR 湖西線北上", "type": "hub", "lx": 15, "ly": 4, "anchor": "start"}, "tsuruki": {"x": 192, "y": 84, "name": "鶴喜蕎麥・舊竹林院", "sub": "比叡山門前町", "type": "dining", "lx": 0, "ly": -18, "anchor": "middle"}, "matsukiya": {"x": 432, "y": 392, "name": "松喜屋 本店", "sub": "瀨田川唐橋旁", "type": "dining", "lx": 15, "ly": 4, "anchor": "start"}}, "steps": [{"time": "07:30–08:45", "title": "東本願寺 清晨參拜（視體力順遊西本願寺）", "nodeId": "higashi", "category": "景點", "pos": "京都站烏丸口北側・自飯店步行 5 分鐘", "desc": "冬季開放 06:20–16:30。在清冷晨光中走進世界最大級木造「御影堂」，感受零觀光客的古都靜謐；若有興致可順路至西本願寺散步。參拜完回飯店悠閒享用早餐並整理退房。", "tip": "不趕行程，在飯店悠閒用早餐至 10:15 再退房出發。", "badges": [{"text": "冬季 06:20 開門", "cls": "badge-loc"}], "transitFromPrev": null}, {"time": "10:20–11:00", "title": "京都站 ➔ 移宿 琵琶湖大津王子大飯店", "nodeId": "princeHotel", "category": "交通・住宿", "pos": "滋賀縣大津市・琵琶湖西南岸第一排", "desc": "免去市區計程車奔波，自京都站搭乘 JR 琵琶湖線新快速僅 9 分鐘直達大津站，出站轉乘大津王子大飯店免費接駁巴士直抵大廳寄放行李。", "tip": "免費接駁巴士每半小時一班（大津站 00、30 分發車，車程 10 分鐘）。", "badges": [{"text": "JR 9分 ¥200", "cls": "badge-cat"}, {"text": "免費接駁車", "cls": "badge-loc"}], "transitFromPrev": {"summary": "步行至京都站（3分）➔ JR 新快速至大津（9分 ¥200）➔ 飯店免費接駁車（10分）", "legs": [{"from": "higashi", "to": "kyotoSta", "mode": "walk", "label": "回飯店退房至京都站（5分）", "ctrl": [96, 320]}, {"from": "kyotoSta", "to": "otsuSta", "mode": "jr", "label": "JR 琵琶湖線新快速（9分・¥200）", "ctrl": [192, 340], "transferAt": "JR 京都站"}, {"from": "otsuSta", "to": "princeHotel", "mode": "bus", "label": "飯店免費接駁巴士（10分・¥0）", "ctrl": [324, 280], "transferAt": "JR 大津站"}]}}, {"time": "11:30–14:30", "title": "坂本門前町：本家鶴喜蕎麥（午餐）＆ 穴太眾積・舊竹林院", "nodeId": "tsuruki", "category": "美食・景點", "pos": "大津市北側・比叡山麓日吉大社參道", "desc": "接駁車回大津站搭 JR 湖西線北上至比叡山坂本站。提早抵達創業三百年的文化財老鋪「本家鶴喜蕎麥」，完全避開正午排隊人潮（人均約 ¥1,800–¥2,500）。餐後從容漫步日吉大社參道石垣與舊竹林院靜謐庭園。", "tip": "鶴喜蕎麥 11:00–16:00（LO 15:30）；舊竹林院 09:00–17:00（最後入園 16:30），週二皆正常營業。", "badges": [{"text": "Tabelog 3.55", "cls": "badge-tabelog"}, {"text": "LO 15:30", "cls": "badge-warn"}], "transitFromPrev": {"summary": "接駁車回大津站 ➔ JR 湖西線至比叡山坂本（12分 ¥240）➔ 參道徒步", "legs": [{"from": "princeHotel", "to": "otsuSta", "mode": "bus", "label": "接駁車回大津站（10分）", "ctrl": [330, 312]}, {"from": "otsuSta", "to": "sakamotoSta", "mode": "jr", "label": "JR 湖西線北上（12分・¥240）", "ctrl": [266, 214], "transferAt": "JR 大津站"}, {"from": "sakamotoSta", "to": "tsuruki", "mode": "walk", "label": "參道徒步散策（10分）", "ctrl": [248, 92], "transferAt": "比叡山坂本站"}]}}, {"time": "15:00–17:00", "title": "入住 Lake Floor 景觀房・午後賞湖放鬆", "nodeId": "princeHotel", "category": "住宿", "pos": "琵琶湖大津王子大飯店・高樓層湖景客房", "desc": "返回飯店辦理入住。於丹下健三設計的半圓形高塔 Lake Floor 客房內泡杯熱茶，從容眺望冬日琵琶湖開闊煙波與日落暮色，享受奢華度假步調。", "tip": "全客房面湖，16:00–17:00 湖面色澤轉為暮色紫灰，是入住此飯店最奢華的放空時光。", "badges": [{"text": "Lake Floor 湖景", "cls": "badge-loc"}], "transitFromPrev": {"summary": "JR 湖西線返大津（12分 ¥240）➔ 飯店免費接駁車（10分）", "legs": [{"from": "tsuruki", "to": "sakamotoSta", "mode": "walk", "label": "徒步至車站（10分）", "ctrl": [248, 114]}, {"from": "sakamotoSta", "to": "otsuSta", "mode": "jr", "label": "JR 湖西線南下（12分・¥240）", "ctrl": [302, 224], "transferAt": "比叡山坂本站"}, {"from": "otsuSta", "to": "princeHotel", "mode": "bus", "label": "飯店免費接駁車（10分）", "ctrl": [324, 280], "transferAt": "JR 大津站"}]}}, {"time": "17:30–19:30", "title": "晚餐：れすとらん 松喜屋 本店（近江牛元祖）", "nodeId": "matsukiya", "category": "美食", "pos": "大津市南側・瀨田川唐橋前站旁", "desc": "明治時期進貢宮內省的近江牛發源名店。由主廚於鐵板前精準火候呈現特選近江牛排，或選擇醇厚壽喜燒套餐（人均約 ¥12,000–¥18,000）。", "tip": "晚餐 17:00–21:30（LO 20:00），務必提前透過 TableCheck 預訂席次；飯店搭計程車直達僅約 8 分鐘（來回約 ¥2,400）。", "badges": [{"text": "Tabelog 3.65", "cls": "badge-tabelog"}, {"text": "務必提前預約", "cls": "badge-warn"}], "transitFromPrev": {"summary": "飯店門口搭計程車直達（8 分｜約 ¥1,200）", "legs": [{"from": "princeHotel", "to": "matsukiya", "mode": "taxi", "label": "計程車沿湖岸南下（8分・約¥1,200）", "ctrl": [440, 326]}]}}]}, {"id": "day3", "tabDate": "Day 3｜12/16 (三)", "tabTitle": "美術館・近江八幡水鄉", "tabMeta": "交通費約 ¥10,500–11,500", "mapTitle": "Day 3｜大津 ➔ 佐川美術館 ➔ 八幡堀水鄉・近江八幡 ➔ 大津かね吉", "mapSubtitle": "琵琶湖東岸建築與水鄉巡禮：美術館直達八幡堀免兩段轉乘，傍晚返大津享百年近江牛", "summary": {"theme": "現代水庭美學・近江八幡＆八幡堀白壁運河・百年獨立包廂近江牛", "cost": "JR ¥840 ＋ 計程車約 ¥9,700–¥10,700（美術館至八幡堀若改搭 JR 轉乘可省約 ¥3,000）", "weather": "湖東 16:00 後日照驟降且風勢偏冷，16:00 結束散策返大津最為舒適。"}, "backdrop": "biwa-east", "nodes": {"princeHotel": {"x": 116, "y": 374, "name": "大津王子大飯店", "sub": "湖西南岸出發", "type": "hotel", "lx": 0, "ly": 28, "anchor": "middle"}, "otsuSta": {"x": 188, "y": 408, "name": "JR 大津站", "sub": "JR 琵琶湖線樞紐", "type": "hub", "lx": 14, "ly": 6, "anchor": "start"}, "moriyamaSta": {"x": 344, "y": 292, "name": "JR 守山站", "sub": "轉乘計程車赴館", "type": "hub", "lx": 16, "ly": 6, "anchor": "start"}, "sagawa": {"x": 258, "y": 196, "name": "佐川美術館", "sub": "09:30–17:00 開館", "type": "spot", "lx": -15, "ly": 4, "anchor": "end"}, "hachimanbori": {"x": 406, "y": 82, "name": "八幡堀水鄉・近江八幡", "sub": "新町通・日牟禮八幡宮", "type": "spot", "lx": -16, "ly": 4, "anchor": "end"}, "omiSta": {"x": 496, "y": 182, "name": "JR 近江八幡站", "sub": "16:00 搭新快速返大津", "type": "hub", "lx": 14, "ly": 6, "anchor": "start"}, "kanekichi": {"x": 224, "y": 336, "name": "かね吉 Kanekichi", "sub": "JR 膳所站周邊", "type": "dining", "lx": 14, "ly": 4, "anchor": "start"}}, "steps": [{"time": "09:30–10:25", "title": "大津 ➔ 佐川美術館（守山轉乘直達）", "nodeId": "sagawa", "category": "交通・景點", "pos": "滋賀縣守山市・琵琶湖東岸水邊", "desc": "由大津站搭 JR 琵琶湖線新快速北上至守山站（15 分鐘）。自守山站轉乘計程車直達佐川美術館（約 18 分鐘），省去冬季寒風候車與公車繞行時間。", "tip": "建議預先於官網購票預約指定入館時段。", "badges": [{"text": "週三正常開館", "cls": "badge-loc"}, {"text": "官網預約票券", "cls": "badge-warn"}], "transitFromPrev": {"summary": "接駁車至大津站 ➔ JR 新快速至守山（15分 ¥330）➔ 計程車直達（18分 約¥2,800）", "legs": [{"from": "princeHotel", "to": "otsuSta", "mode": "bus", "label": "飯店免費接駁車（10分）", "ctrl": [146, 398]}, {"from": "otsuSta", "to": "moriyamaSta", "mode": "jr", "label": "JR 琵琶湖線新快速（15分・¥330）", "ctrl": [280, 366], "transferAt": "JR 大津站"}, {"from": "moriyamaSta", "to": "sagawa", "mode": "taxi", "label": "計程車直達美術館（18分・約¥2,800）", "ctrl": [310, 228], "transferAt": "JR 守山站"}]}}, {"time": "10:25–12:15", "title": "佐川美術館 靜賞", "nodeId": "sagawa", "category": "景點", "pos": "琵琶湖畔・浮於水面之極簡建築群", "desc": "週三 09:30–17:00 正常開館（最後入館 16:30）。館體彷彿飄浮於靜止水庭之上，展示平山郁夫繪畫、佐藤忠良雕塑與樂吉左衛門茶室空間。", "tip": "留意此檔期（2026/12/8–2027/2/28）館內正舉辦「大 CAPCOM 展」，人潮較平日多，務必提前於官網預約入館時段。", "badges": [{"text": "09:30–17:00", "cls": "badge-cat"}, {"text": "大 CAPCOM 展檔期", "cls": "badge-warn"}], "transitFromPrev": {"summary": "館內展廳與水庭散策（約 1 小時 50 分）", "legs": [{"from": "sagawa", "to": "sagawa", "mode": "walk", "label": "館內靜賞與水庭漫步", "ctrl": [258, 196]}]}}, {"time": "12:15–13:50", "title": "直達八幡堀 ＆ 午餐：八幡堀周邊地方料理", "nodeId": "hachimanbori", "category": "交通・美食", "pos": "滋賀縣近江八幡市・八幡堀石板運河周邊", "desc": "由佐川美術館搭計程車沿琵琶湖岸道路直達八幡堀（僅 20–25 分鐘），免去回守山站轉乘 JR 與公車的耗時折騰。抵八幡堀後於周邊古民家和食、手打蕎麥或輕食咖啡館悠閒用午餐。", "tip": "晚間已排定頂級近江牛壽喜燒，中午選擇清爽地方料理最剛好；若想省約 ¥3,000，此段亦可改回守山站搭 JR 轉車（約 50 分鐘）。", "badges": [{"text": "直達免轉乘", "cls": "badge-loc"}], "transitFromPrev": {"summary": "計程車沿湖岸道路直達八幡堀（20–25 分｜約 ¥4,500–¥5,500）", "legs": [{"from": "sagawa", "to": "hachimanbori", "mode": "taxi", "label": "計程車沿湖岸直達（22分・約¥5,000）", "ctrl": [314, 118]}]}}, {"time": "13:50–16:00", "title": "近江八幡 ＆ 八幡堀水鄉散策", "nodeId": "hachimanbori", "category": "景點", "pos": "八幡堀石板運河・新町通・日牟禮八幡宮", "desc": "依序漫步白壁土藏與石垣交織的八幡堀運河下層石板路、近江商人古宅保存區「新町通」（舊西川家住宅開放至 16:30、週三正常開館）與日牟禮八幡宮；若有興致登高俯瞰琵琶湖，可順搭一旁的八幡山纜車（營業至 17:00，車程 4 分鐘）。", "tip": "冬季水鄉遊船多減班，以徒步散策為主最能品味冬日斜陽下的清幽水鄉。", "badges": [{"text": "白壁運河冬景", "cls": "badge-loc"}, {"text": "纜車營業至 17:00", "cls": "badge-cat"}], "transitFromPrev": {"summary": "八幡堀、新町通與八幡宮區內徒步散策（¥0）", "legs": [{"from": "hachimanbori", "to": "hachimanbori", "mode": "walk", "label": "水鄉老街區內徒步散策", "ctrl": [406, 82]}]}}, {"time": "16:00–16:50", "title": "返回大津・回 Lake Floor 客房稍作歇息", "nodeId": "princeHotel", "category": "交通・休憩", "pos": "JR 近江八幡站 ➔ JR 大津站 ➔ 琵琶湖大津王子大飯店", "desc": "湖東 16:00 後轉冷，自八幡堀搭計程車至 JR 近江八幡站（約 8 分鐘），搭乘 JR 新快速返大津站（20 分鐘），轉乘免費接駁車回房歇息整裝約 1 小時，不急著直接赴晚餐。", "tip": "回房稍作休憩、換裝再出門享晚餐，能讓第三天行程始終維持從容步調。", "badges": [{"text": "JR 20分 ¥510", "cls": "badge-cat"}], "transitFromPrev": {"summary": "計程車至近江八幡站（8分 約¥1,100）➔ JR 新快速返大津（20分 ¥510）➔ 飯店接駁車", "legs": [{"from": "hachimanbori", "to": "omiSta", "mode": "taxi", "label": "計程車至近江八幡站（8分・約¥1,100）", "ctrl": [468, 118]}, {"from": "omiSta", "to": "otsuSta", "mode": "jr", "label": "JR 琵琶湖線新快速返大津（20分・¥510）", "ctrl": [420, 345], "transferAt": "JR 近江八幡站"}, {"from": "otsuSta", "to": "princeHotel", "mode": "bus", "label": "飯店免費接駁車（10分）", "ctrl": [146, 398], "transferAt": "JR 大津站"}]}}, {"time": "18:00–20:00", "title": "晚餐：近江牛 かね吉（Kanekichi）百年壽喜燒", "nodeId": "kanekichi", "category": "美食", "pos": "大津市中心・JR 膳所站周邊", "desc": "創業逾百年的近江牛老鋪。全席為獨立包廂（個室），以傳統秘醬慢烹頂級霜降近江牛，搭配滋賀近江米，靜謐私密（人均約 ¥10,000–¥15,000）。", "tip": "晚餐 17:00–21:30（最終入店 20:00），全席採完全預約制；飯店搭計程車直達僅約 6 分鐘（來回約 ¥1,800）。", "badges": [{"text": "Tabelog 3.6+", "cls": "badge-tabelog"}, {"text": "完全預約制", "cls": "badge-warn"}], "transitFromPrev": {"summary": "自飯店搭計程車前往 JR 膳所站周邊（6 分｜來回約 ¥1,800）", "legs": [{"from": "princeHotel", "to": "kanekichi", "mode": "taxi", "label": "計程車直達かね吉（6分・約¥900）", "ctrl": [168, 342]}]}}]}, {"id": "day4", "tabDate": "Day 4｜12/17 (四)", "tabTitle": "三井寺・鰻魚・賦歸關空", "tabMeta": "交通費約 ¥5,840", "mapTitle": "Day 4｜大津王子 ➔ 三井寺 ➔ うなぎ たけ ➔ 京都 ➔ 關西機場", "mapSubtitle": "輕鬆不趕飛機的收尾節奏：上午俯瞰琵琶湖古剎，中午品嚐大津站前炭烤鰻魚，午後直奔關空", "summary": {"theme": "湖畔古剎靜心・大津站前炭烤鰻魚・特急直奔關西機場", "cost": "計程車約 ¥2,000 ＋ JR 大津至京都 ¥200 ＋ HARUKA ¥3,640", "weather": "預留 3 小時機場緩衝（15:50 抵關空，19:00 CI173 起飛）。"}, "backdrop": "return-kix", "nodes": {"princeHotel": {"x": 522, "y": 174, "name": "大津王子大飯店", "sub": "09:30 退房寄行李", "type": "hotel", "lx": 0, "ly": 28, "anchor": "middle"}, "miidera": {"x": 432, "y": 84, "name": "三井寺（園城寺）", "sub": "09:00–16:30 開放", "type": "spot", "lx": 0, "ly": -18, "anchor": "middle"}, "otsuLunch": {"x": 438, "y": 210, "name": "う那ぎ 串焼き たけ", "sub": "JR 大津站步行 4 分", "type": "dining", "lx": -14, "ly": 4, "anchor": "end"}, "kyotoSta": {"x": 274, "y": 256, "name": "JR 京都站", "sub": "30號月台轉 HARUKA", "type": "hub", "lx": 0, "ly": -18, "anchor": "middle"}, "kix": {"x": 112, "y": 374, "name": "關西國際機場 T1", "sub": "CI173 19:00 起飛", "type": "hub", "lx": 0, "ly": 28, "anchor": "middle"}}, "steps": [{"time": "09:30–11:15", "title": "退房寄行李 ＆ 國寶 三井寺（園城寺）", "nodeId": "miidera", "category": "景點", "pos": "大津站西北側長等山麓・車程 10 分鐘", "desc": "辦理退房並將大件行李寄放於大津站置物櫃或飯店。搭計程車前往天台宗寺門宗總本山「三井寺」，境內遼闊清幽，觀音堂可居高俯瞰大津市區與琵琶湖壯闊冬景。", "tip": "開放 09:00–16:30（最後受付 16:00），全年無休；上午遊客極少，非常契合沉靜旅人的尾聲節奏。", "badges": [{"text": "09:00–16:30", "cls": "badge-cat"}, {"text": "琵琶湖全景", "cls": "badge-loc"}], "transitFromPrev": {"summary": "自飯店搭計程車直達三井寺（10 分｜約 ¥1,000）", "legs": [{"from": "princeHotel", "to": "miidera", "mode": "taxi", "label": "計程車往西北山麓（10分・約¥1,000）", "ctrl": [498, 108]}]}}, {"time": "11:30–13:00", "title": "午餐：うなぎ 串焼き たけ（JR 大津站前鰻魚名店）", "nodeId": "otsuLunch", "category": "美食", "pos": "JR 大津站步行 4 分鐘（距車站最近）", "desc": "下山享用在地商務客與網友評價極高的關西風炭烤鰻魚飯，外酥內嫩、份量紮實（人均約 ¥3,500–¥5,000），用餐後步行 4 分鐘即抵 JR 大津站，動線最順且不踩雷。", "tip": "午餐 11:00–14:00，週四正常營業。（備選：逢坂山かねよ「餐廳部」11:00–20:00；其本店庭園料亭固定週四公休，已收入備案）", "badges": [{"text": "11:00–14:00", "cls": "badge-cat"}, {"text": "週四正常營業", "cls": "badge-loc"}], "transitFromPrev": {"summary": "自三井寺搭計程車下山至大津站前（8–10 分｜約 ¥1,000）", "legs": [{"from": "miidera", "to": "otsuLunch", "mode": "taxi", "label": "計程車下山用餐（10分・約¥1,000）", "ctrl": [420, 152]}]}}, {"time": "13:45–14:10", "title": "JR 琵琶湖線新快速 返回京都站", "nodeId": "kyotoSta", "category": "交通", "pos": "JR 大津站 ➔ JR 京都站（西行 2 站）", "desc": "取回行李後，於大津站搭乘 JR 琵琶湖線新快速，僅 9 分鐘即抵京都站，站內留有 20 分鐘緩衝，從容前往 30 號月台轉乘特急 HARUKA。", "tip": "轉乘空檔可順道在京都站內買杯熱咖啡與伴手禮上車享用。", "badges": [{"text": "車程 9 分 ¥200", "cls": "badge-cat"}], "transitFromPrev": {"summary": "JR 琵琶湖線新快速往西（9 分｜¥200）", "legs": [{"from": "otsuLunch", "to": "kyotoSta", "mode": "jr", "label": "JR 新快速返京都（9分・¥200）", "ctrl": [358, 226]}]}}, {"time": "14:30–19:00", "title": "特急 HARUKA 赴關西機場 ➔ 華航 CI173 返台", "nodeId": "kix", "category": "交通・航班", "pos": "關西國際機場第一航廈（19:00 起飛 ➔ 21:25 抵達桃園）", "desc": "搭乘 14:30 特急 HARUKA（約 15:50 抵關空），從容辦理華航 CI173 報到與行李託運，有充裕時間免稅採買或至貴賓室休憩。", "tip": "提早 3 小時抵達機場，徹底排除冬季天候或鐵道誤點風險。", "badges": [{"text": "HARUKA ¥3,640", "cls": "badge-cat"}, {"text": "CI173 19:00 起飛", "cls": "badge-loc"}], "transitFromPrev": {"summary": "京都站 30 號月台轉乘 ➔ 特急 HARUKA 直達關西機場（80 分｜¥3,640）", "legs": [{"from": "kyotoSta", "to": "kix", "mode": "haruka", "label": "特急 HARUKA 直達關空 T1（80分・¥3,640）", "ctrl": [180, 294], "transferAt": "JR 京都站 30 號月台"}]}}]}];
-      var SVG_NS = "http://www.w3.org/2000/svg";
+      var MODE_CONFIG = {
+        "haruka": { "label": "特急 HARUKA", "icon": "🚄", "color": "#274156", "dash": "", "width": 4 },
+        "jr":     { "label": "JR 鐵道",     "icon": "🚆", "color": "#346978", "dash": "", "width": 3.6 },
+        "bus":    { "label": "接駁／巴士",  "icon": "🚌", "color": "#3D7058", "dash": "", "width": 3.2 },
+        "taxi":   { "label": "計程車",      "icon": "🚕", "color": "#B07D3A", "dash": "", "width": 3.2 },
+        "walk":   { "label": "徒步",        "icon": "🚶", "color": "#9E523F", "dash": "6 5", "width": 2.8 }
+      };
 
+      var ITINERARY = [
+        {
+          "id": "day1",
+          "mapTitle": "Day 1｜關西機場 ➔ 飯店 ➔ AEON 3F ➔ DX東寺末場 ➔ 東洋亭",
+          "summary": { "theme": "抵達京都・AEON 3F 裝備採買・DX東寺末場・百年洋食東洋亭", "cost": "HARUKA 指定席 ¥3,640（京都市區全行程步行 ¥0）", "weather": "12 月中旬傍晚約 5–8°C，室內商場暖氣足，建議洋蔥式穿搭。" },
+          "backdrop": "kyoto",
+          "nodes": {
+            "kix":        { "x": 90,  "y": 392, "name": "關西機場 T1", "sub": "CI152 13:20 抵", "type": "hub", "lx": 0, "ly": 30, "anchor": "middle" },
+            "kyotoSta":   { "x": 325, "y": 186, "name": "JR 京都站", "sub": "交通核心樞紐", "type": "hub", "lx": 0, "ly": -22, "anchor": "middle" },
+            "hotelKyoto": { "x": 468, "y": 134, "name": "三井花園飯店", "sub": "烏丸口東側 3分", "type": "hotel", "lx": 14, "ly": 4, "anchor": "start" },
+            "aeon":       { "x": 348, "y": 328, "name": "AEON MALL 3F", "sub": "Montbell・Xebio", "type": "spot", "lx": 16, "ly": 4, "anchor": "start" },
+            "dxtoji":     { "x": 205, "y": 386, "name": "DX東寺劇場", "sub": "末場 18:00–19:50", "type": "spot", "lx": -14, "ly": 4, "anchor": "end" },
+            "miyako":     { "x": 432, "y": 248, "name": "近鐵名店街", "sub": "東洋亭（LO 21:00）", "type": "dining", "lx": 16, "ly": 4, "anchor": "start" }
+          },
+          "steps": [
+            { "time": "13:20–14:15", "title": "抵達關西國際機場（CI152）", "nodeId": "kix", "category": "航班", "pos": "大阪府泉佐野市・第一航廈", "desc": "華航 CI152 於 13:20 降落關西機場第一航廈，辦理入境通關與提領託運行李。", "tip": "事先備妥 Visit Japan Web QR Code，可順利銜接 14:44 發車的特急 HARUKA。", "badges": [{"text": "CI152 抵達", "cls": "badge-loc"}], "transitFromPrev": null },
+            { "time": "14:44–16:04", "title": "特急 HARUKA 直達 JR 京都站", "nodeId": "kyotoSta", "category": "交通", "pos": "京都市下京區・京都站烏丸中央口", "desc": "免換車直達京都站，車程約 80 分鐘，車廂寬敞且行李置放便利。", "tip": "建議劃指定席（約 ¥3,640），抵達後由烏丸中央口出站最靠近飯店。", "badges": [{"text": "指定席 ¥3,640", "cls": "badge-cat"}], "transitFromPrev": { "summary": "特急 HARUKA 直達（80 分｜約 ¥3,640）", "legs": [{"from": "kix", "to": "kyotoSta", "mode": "haruka", "label": "特急 HARUKA（80分）", "ctrl": [175, 240]}] } },
+            { "time": "16:15–16:30", "title": "入住 三井花園飯店京都站前", "nodeId": "hotelKyoto", "category": "住宿", "pos": "京都站烏丸中央口東側・徒步 3 分鐘", "desc": "辦理入住手續並安置行李，卸下負重輕鬆步行前往車站南側開始採買。", "tip": "東本願寺已安排於明日上午，今日行程全集中在京都站南側，不需搭車奔波。", "badges": [{"text": "Check-in", "cls": "badge-loc"}], "transitFromPrev": { "summary": "出烏丸中央口徒步（3 分｜¥0）", "legs": [{"from": "kyotoSta", "to": "hotelKyoto", "mode": "walk", "label": "徒步至飯店（3分）", "ctrl": [398, 152]}] } },
+            { "time": "16:40–18:10", "title": "AEON MALL KYOTO 3F（Montbell ＆ Xebio）", "nodeId": "aeon", "category": "購物", "pos": "京都站八條口正南側・Sakura 館 3F ＆ Kaede 館 3F", "desc": "放完行李直奔 AEON 3F。兩館三樓相通，一次逛齊 Montbell 站前店與大型綜合運動賣場 Xebio，挑選裝備與跑鞋並辦理免稅。", "tip": "營業時間 10:00–21:00；若提袋較重，前往劇場前可順手寄放八條口置物櫃。", "badges": [{"text": "營業至 21:00", "cls": "badge-cat"}, {"text": "兩館 3F 連通", "cls": "badge-loc"}], "transitFromPrev": { "summary": "穿越京都站至八條口南側步行（8 分｜¥0）", "legs": [{"from": "hotelKyoto", "to": "kyotoSta", "mode": "walk", "label": "步行回京都站", "ctrl": [390, 175]}, {"from": "kyotoSta", "to": "aeon", "mode": "walk", "label": "八條口向南步行至 AEON", "ctrl": [336, 260], "transferAt": "京都站八條口"}] } },
+            { "time": "18:20–19:50", "title": "DX東寺劇場（第 4 回最終場）", "nodeId": "dxtoji", "category": "文化體驗", "pos": "AEON MALL 西南側・東寺旁徒步 8 分鐘", "desc": "依劇場官網表定，第 4 回（18:00–19:50）為當日最終場，採自由中途入場制。感受關西僅存的昭和大眾舞台美學。", "tip": "純現金購票、入內嚴禁拍照與錄影；18:00 後進場享夜間優惠（依現場公告）。", "badges": [{"text": "末場 18:00–19:50", "cls": "badge-warn"}, {"text": "純現金・禁攝影", "cls": "badge-warn"}], "transitFromPrev": { "summary": "自 AEON MALL 向西南徒步（8 分｜¥0）", "legs": [{"from": "aeon", "to": "dxtoji", "mode": "walk", "label": "徒步至東寺旁（8分）", "ctrl": [280, 380]}] } },
+            { "time": "20:05–21:45", "title": "晚餐：東洋亭 近鐵店 ＆ 沿途 Lawson 尋寶", "nodeId": "miyako", "category": "美食", "pos": "京都站八條口近鐵名店街「Miyako-michi」", "desc": "散場後步行 10 分鐘返八條口享用百年鋁箔漢堡排與冰鎮番茄沙拉。餐後順路於超商確認聯名雨衣與折疊傘，步行回飯店。", "tip": "營業至 22:00（最後點餐 21:00）；20:05 入座已過排隊尖峰，免久候。", "badges": [{"text": "Tabelog 3.5+", "cls": "badge-tabelog"}, {"text": "LO 21:00", "cls": "badge-warn"}], "transitFromPrev": { "summary": "自劇場步行返八條口名店街（10 分｜¥0）", "legs": [{"from": "dxtoji", "to": "miyako", "mode": "walk", "label": "步行返近鐵名店街", "ctrl": [322, 305]}] } }
+          ]
+        },
+        {
+          "id": "day2",
+          "mapTitle": "Day 2｜東本願寺 ➔ 移宿大津王子 ➔ 比叡山坂本 ➔ 鶴喜蕎麥 ➔ 松喜屋",
+          "summary": { "theme": "東本願寺晨參・移宿大津湖畔・坂本本家鶴喜蕎麥＆舊竹林院・松喜屋近江牛", "cost": "JR ¥680 ＋ 計程車約 ¥2,400–¥3,600（飯店接駁車免費）", "weather": "清晨京都氣溫偏低；午後琵琶湖畔與比叡山麓風大，建議穿著防風保暖外套。" },
+          "backdrop": "biwa-west",
+          "nodes": {
+            "higashi":    { "x": 112, "y": 270, "name": "東本願寺", "sub": "07:30 清晨參拜", "type": "spot", "lx": -14, "ly": 4, "anchor": "end" },
+            "kyotoSta":   { "x": 112, "y": 374, "name": "JR 京都站", "sub": "10:20 搭新快速赴大津", "type": "hub", "lx": 0, "ly": 28, "anchor": "middle" },
+            "otsuSta":    { "x": 268, "y": 320, "name": "JR 大津站", "sub": "滋賀轉乘樞紐", "type": "hub", "lx": -8, "ly": 28, "anchor": "middle" },
+            "princeHotel":{ "x": 382, "y": 270, "name": "大津王子大飯店", "sub": "琵琶湖南岸湖畔", "type": "hotel", "lx": 16, "ly": 4, "anchor": "start" },
+            "sakamotoSta":{ "x": 298, "y": 124, "name": "比叡山坂本站", "sub": "JR 湖西線北上", "type": "hub", "lx": 15, "ly": 4, "anchor": "start" },
+            "tsuruki":    { "x": 192, "y": 84,  "name": "鶴喜蕎麥・舊竹林院", "sub": "比叡山門前町", "type": "dining", "lx": 0, "ly": -18, "anchor": "middle" },
+            "matsukiya":  { "x": 432, "y": 392, "name": "松喜屋 本店", "sub": "瀨田川唐橋旁", "type": "dining", "lx": 15, "ly": 4, "anchor": "start" }
+          },
+          "steps": [
+            { "time": "07:30–08:45", "title": "東本願寺 清晨參拜（視體力順遊西本願寺）", "nodeId": "higashi", "category": "景點", "pos": "京都站烏丸口北側・自飯店步行 5 分鐘", "desc": "冬季 06:20 開放。在晨光中走進世界最大木造御影堂，感受古都靜謐。參拜完回飯店悠閒早餐並整理退房。", "tip": "不趕行程，在飯店悠閒用早餐至 10:15 再退房出發。", "badges": [{"text": "冬季 06:20 開門", "cls": "badge-loc"}], "transitFromPrev": null },
+            { "time": "10:20–11:00", "title": "京都站 ➔ 移宿 琵琶湖大津王子大飯店", "nodeId": "princeHotel", "category": "住宿", "pos": "滋賀縣大津市・琵琶湖西南岸第一排", "desc": "自京都站搭 JR 新快速僅 9 分鐘直達大津站，出站轉乘飯店免費接駁巴士直抵大廳寄放行李。", "tip": "免費接駁巴士每半小時一班（大津站 00、30 分發車，車程 10 分鐘）。", "badges": [{"text": "JR 9分 ¥200", "cls": "badge-cat"}, {"text": "免費接駁車", "cls": "badge-loc"}], "transitFromPrev": { "summary": "步行至京都站 ➔ JR 新快速至大津 ➔ 飯店接駁車", "legs": [{"from": "higashi", "to": "kyotoSta", "mode": "walk", "label": "回飯店退房至京都站", "ctrl": [96, 320]}, {"from": "kyotoSta", "to": "otsuSta", "mode": "jr", "label": "JR 新快速（9分）", "ctrl": [192, 340], "transferAt": "JR 京都站"}, {"from": "otsuSta", "to": "princeHotel", "mode": "bus", "label": "接駁車（10分）", "ctrl": [324, 280], "transferAt": "JR 大津站"}] } },
+            { "time": "11:30–14:30", "title": "坂本門前町：本家鶴喜蕎麥（午餐）＆ 舊竹林院", "nodeId": "tsuruki", "category": "美食", "pos": "大津市北側・比叡山麓日吉大社參道", "desc": "搭 JR 湖西線北上至比叡山坂本站。提早抵達創業三百年的文化財老鋪「本家鶴喜蕎麥」，避開排隊人潮。餐後漫步穴太眾積石垣與舊竹林院庭園。", "tip": "鶴喜蕎麥 11:00–16:00（LO 15:30）；舊竹林院開放至 17:00（最後入園 16:30）。", "badges": [{"text": "Tabelog 3.55", "cls": "badge-tabelog"}, {"text": "LO 15:30", "cls": "badge-warn"}], "transitFromPrev": { "summary": "接駁車回大津站 ➔ JR 湖西線至比叡山坂本 ➔ 參道徒步", "legs": [{"from": "princeHotel", "to": "otsuSta", "mode": "bus", "label": "接駁車回大津站", "ctrl": [330, 312]}, {"from": "otsuSta", "to": "sakamotoSta", "mode": "jr", "label": "JR 湖西線北上（12分）", "ctrl": [266, 214], "transferAt": "JR 大津站"}, {"from": "sakamotoSta", "to": "tsuruki", "mode": "walk", "label": "參道徒步（10分）", "ctrl": [248, 92], "transferAt": "比叡山坂本站"}] } },
+            { "time": "15:00–17:00", "title": "入住 Lake Floor 景觀房・午後賞湖放鬆", "nodeId": "princeHotel", "category": "住宿", "pos": "琵琶湖大津王子大飯店・高樓層湖景客房", "desc": "返回飯店辦理入住。於丹下健三設計的高塔 Lake Floor 客房內泡茶，眺望冬日琵琶湖煙波與日落暮色。", "tip": "全客房面湖，16:00–17:00 湖面色澤轉為暮色紫灰，是入住此飯店最奢華的放空時光。", "badges": [{"text": "Lake Floor 湖景", "cls": "badge-loc"}], "transitFromPrev": { "summary": "JR 湖西線返大津 ➔ 飯店免費接駁車", "legs": [{"from": "tsuruki", "to": "sakamotoSta", "mode": "walk", "label": "徒步至車站", "ctrl": [248, 114]}, {"from": "sakamotoSta", "to": "otsuSta", "mode": "jr", "label": "JR 湖西線南下", "ctrl": [302, 224], "transferAt": "比叡山坂本站"}, {"from": "otsuSta", "to": "princeHotel", "mode": "bus", "label": "接駁車", "ctrl": [324, 280], "transferAt": "JR 大津站"}] } },
+            { "time": "17:30–19:30", "title": "晚餐：れすとらん 松喜屋 本店（近江牛元祖）", "nodeId": "matsukiya", "category": "美食", "pos": "大津市南側・瀨田川唐橋前站旁", "desc": "近江牛發源名店。由主廚於鐵板前呈現特選近江牛排或壽喜燒套餐。", "tip": "晚餐至 21:30（LO 20:00），務必提前透過 TableCheck 預約；飯店搭計程車直達僅約 8 分鐘。", "badges": [{"text": "Tabelog 3.65", "cls": "badge-tabelog"}, {"text": "務必提前預約", "cls": "badge-warn"}], "transitFromPrev": { "summary": "飯店門口搭計程車直達（8 分｜約 ¥1,200）", "legs": [{"from": "princeHotel", "to": "matsukiya", "mode": "taxi", "label": "計程車沿湖岸南下", "ctrl": [440, 326]}] } }
+          ]
+        },
+        {
+          "id": "day3",
+          "mapTitle": "Day 3｜大津 ➔ 佐川美術館 ➔ 八幡堀水鄉・近江八幡 ➔ 大津かね吉",
+          "summary": { "theme": "現代水庭美學・近江八幡＆八幡堀白壁運河・百年獨立包廂近江牛", "cost": "JR ¥840 ＋ 計程車約 ¥9,700–¥10,700（美術館至八幡堀若改搭 JR 轉乘可省約 ¥3,000）", "weather": "湖東 16:00 後日照驟降且風勢偏冷，16:00 結束散策返大津最為舒適。" },
+          "backdrop": "biwa-east",
+          "nodes": {
+            "princeHotel": { "x": 116, "y": 374, "name": "大津王子大飯店", "sub": "湖西南岸出發", "type": "hotel", "lx": 0, "ly": 28, "anchor": "middle" },
+            "otsuSta":     { "x": 188, "y": 408, "name": "JR 大津站", "sub": "JR 琵琶湖線樞紐", "type": "hub", "lx": 14, "ly": 6, "anchor": "start" },
+            "moriyamaSta": { "x": 344, "y": 292, "name": "JR 守山站", "sub": "轉乘計程車赴館", "type": "hub", "lx": 16, "ly": 6, "anchor": "start" },
+            "sagawa":      { "x": 258, "y": 196, "name": "佐川美術館", "sub": "09:30–17:00 開館", "type": "spot", "lx": -15, "ly": 4, "anchor": "end" },
+            "hachimanbori":{ "x": 406, "y": 82,  "name": "八幡堀水鄉・近江八幡", "sub": "新町通・日牟禮八幡宮", "type": "spot", "lx": -16, "ly": 4, "anchor": "end" },
+            "omiSta":      { "x": 496, "y": 182, "name": "JR 近江八幡站", "sub": "16:00 搭新快速返大津", "type": "hub", "lx": 14, "ly": 6, "anchor": "start" },
+            "kanekichi":   { "x": 224, "y": 336, "name": "かね吉 Kanekichi", "sub": "JR 膳所站周邊", "type": "dining", "lx": 14, "ly": 4, "anchor": "start" }
+          },
+          "steps": [
+            { "time": "09:30–10:25", "title": "大津 ➔ 佐川美術館（守山轉乘直達）", "nodeId": "sagawa", "category": "景點", "pos": "滋賀縣守山市・琵琶湖東岸水邊", "desc": "搭 JR 新快速至守山站（15分鐘），轉乘計程車直達美術館（18分鐘），省去寒風候車時間。", "tip": "建議預先於官網購票預約指定入館時段。", "badges": [{"text": "週三正常開館", "cls": "badge-loc"}, {"text": "官網預約票券", "cls": "badge-warn"}], "transitFromPrev": { "summary": "接駁車至大津站 ➔ JR 至守山 ➔ 計程車直達", "legs": [{"from": "princeHotel", "to": "otsuSta", "mode": "bus", "label": "接駁車", "ctrl": [146, 398]}, {"from": "otsuSta", "to": "moriyamaSta", "mode": "jr", "label": "JR 新快速（15分）", "ctrl": [280, 366], "transferAt": "JR 大津站"}, {"from": "moriyamaSta", "to": "sagawa", "mode": "taxi", "label": "計程車（18分）", "ctrl": [310, 228], "transferAt": "JR 守山站"}] } },
+            { "time": "10:25–12:15", "title": "佐川美術館 靜賞", "nodeId": "sagawa", "category": "景點", "pos": "琵琶湖畔・水庭建築", "desc": "館體浮於水庭之上，展示繪畫、雕塑與樂吉左衛門茶室空間。", "tip": "留意此檔期正舉辦大 CAPCOM 展，務必提前官網預約。", "badges": [{"text": "09:30–17:00", "cls": "badge-cat"}, {"text": "大 CAPCOM 展檔期", "cls": "badge-warn"}], "transitFromPrev": { "summary": "館內展廳與水庭散策（約 1 小時 50 分）", "legs": [{"from": "sagawa", "to": "sagawa", "mode": "walk", "label": "館內漫步", "ctrl": [258, 196]}] } },
+            { "time": "12:15–13:50", "title": "直達八幡堀 ＆ 午餐：八幡堀周邊地方料理", "nodeId": "hachimanbori", "category": "美食", "pos": "近江八幡市・八幡堀石板運河周邊", "desc": "自美術館搭計程車沿湖岸道路直達八幡堀（僅 20–25 分鐘），免去折返守山轉車耗時。於周邊享用手打蕎麥或和食午餐。", "tip": "晚間已排定近江牛壽喜燒，中午選清爽地方料理最剛好；若想省約 ¥3,000 可改回守山搭 JR 轉車。", "badges": [{"text": "直達免轉乘", "cls": "badge-loc"}], "transitFromPrev": { "summary": "計程車沿湖岸道路直達八幡堀（20–25 分｜約 ¥4,500–¥5,500）", "legs": [{"from": "sagawa", "to": "hachimanbori", "mode": "taxi", "label": "計程車沿湖岸直達", "ctrl": [314, 118]}] } },
+            { "time": "13:50–16:00", "title": "近江八幡 ＆ 八幡堀水鄉散策", "nodeId": "hachimanbori", "category": "景點", "pos": "八幡堀運河・新町通・日牟禮八幡宮", "desc": "漫步白壁土藏與石垣交織的運河石板路、近江商人古宅保存區新町通與八幡宮；可順搭八幡山纜車俯瞰湖景。", "tip": "冬季水鄉遊船多減班，以徒步散策最能品味冬日斜陽下的清幽老街。", "badges": [{"text": "白壁運河冬景", "cls": "badge-loc"}, {"text": "纜車營業至 17:00", "cls": "badge-cat"}], "transitFromPrev": { "summary": "老街區內徒步散策（¥0）", "legs": [{"from": "hachimanbori", "to": "hachimanbori", "mode": "walk", "label": "老街徒步散策", "ctrl": [406, 82]}] } },
+            { "time": "16:00–16:50", "title": "返回大津・回 Lake Floor 客房稍作歇息", "nodeId": "princeHotel", "category": "住宿", "pos": "JR 近江八幡站 ➔ JR 大津站 ➔ 飯店", "desc": "湖東 16:00 後轉冷，自八幡堀搭計程車至近江八幡站（8分鐘），搭 JR 新快速返大津（20分鐘），接駁車回房歇息整裝。", "tip": "回房稍作休憩換裝再出門享晚餐，能讓行程始終維持從容步調。", "badges": [{"text": "JR 20分 ¥510", "cls": "badge-cat"}], "transitFromPrev": { "summary": "計程車至車站 ➔ JR 新快速返大津 ➔ 飯店接駁車", "legs": [{"from": "hachimanbori", "to": "omiSta", "mode": "taxi", "label": "計程車至近江八幡站", "ctrl": [468, 118]}, {"from": "omiSta", "to": "otsuSta", "mode": "jr", "label": "JR 新快速返大津", "ctrl": [420, 345], "transferAt": "JR 近江八幡站"}, {"from": "otsuSta", "to": "princeHotel", "mode": "bus", "label": "接駁車", "ctrl": [146, 398], "transferAt": "JR 大津站"}] } },
+            { "time": "18:00–20:00", "title": "晚餐：近江牛 かね吉（Kanekichi）百年壽喜燒", "nodeId": "kanekichi", "category": "美食", "pos": "大津市中心・JR 膳所站周邊", "desc": "百年近江牛老鋪。全席為獨立包廂，以傳統秘醬慢烹頂級霜降牛，搭配滋賀近江米。", "tip": "晚餐採完全預約制；飯店搭計程車直達僅約 6 分鐘（來回約 ¥1,800）。", "badges": [{"text": "Tabelog 3.6+", "cls": "badge-tabelog"}, {"text": "完全預約制", "cls": "badge-warn"}], "transitFromPrev": { "summary": "自飯店搭計程車前往 JR 膳所站周邊（6 分｜來回約 ¥1,800）", "legs": [{"from": "princeHotel", "to": "kanekichi", "mode": "taxi", "label": "計程車直達かね吉", "ctrl": [168, 342]}] } }
+          ]
+        },
+        {
+          "id": "day4",
+          "mapTitle": "Day 4｜大津王子 ➔ 三井寺 ➔ うなぎ たけ ➔ 京都 ➔ 關西機場",
+          "summary": { "theme": "湖畔古剎靜心・大津站前炭烤鰻魚・特急直奔關西機場", "cost": "計程車約 ¥2,000 ＋ JR 大津至京都 ¥200 ＋ HARUKA ¥3,640", "weather": "預留 3 小時機場緩衝（15:50 抵關空，19:00 CI173 起飛）。" },
+          "backdrop": "return-kix",
+          "nodes": {
+            "princeHotel":{ "x": 522, "y": 174, "name": "大津王子大飯店", "sub": "09:30 退房寄行李", "type": "hotel", "lx": 0, "ly": 28, "anchor": "middle" },
+            "miidera":    { "x": 432, "y": 84,  "name": "三井寺（園城寺）", "sub": "09:00–16:30 開放", "type": "spot", "lx": 0, "ly": -18, "anchor": "middle" },
+            "otsuLunch":  { "x": 438, "y": 210, "name": "うなぎ 串焼き たけ", "sub": "JR 大津站步行 4 分", "type": "dining", "lx": -14, "ly": 4, "anchor": "end" },
+            "kyotoSta":   { "x": 274, "y": 256, "name": "JR 京都站", "sub": "30號月台轉 HARUKA", "type": "hub", "lx": 0, "ly": -18, "anchor": "middle" },
+            "kix":        { "x": 112, "y": 374, "name": "關西國際機場 T1", "sub": "CI173 19:00 起飛", "type": "hub", "lx": 0, "ly": 28, "anchor": "middle" }
+          },
+          "steps": [
+            { "time": "09:30–11:15", "title": "退房寄行李 ＆ 國寶 三井寺（園城寺）", "nodeId": "miidera", "category": "景點", "pos": "大津站西北側長等山麓・車程 10 分鐘", "desc": "辦理退房並將行李寄放大津站或飯店。搭計程車前往三井寺，境內清幽，觀音堂可俯瞰大津市區與琵琶湖壯闊冬景。", "tip": "開放 09:00–16:30，全年無休；上午遊客極少，節奏沉靜從容。", "badges": [{"text": "09:00–16:30", "cls": "badge-cat"}, {"text": "琵琶湖全景", "cls": "badge-loc"}], "transitFromPrev": { "summary": "自飯店搭計程車直達三井寺（10 分｜約 ¥1,000）", "legs": [{"from": "princeHotel", "to": "miidera", "mode": "taxi", "label": "計程車往西北山麓", "ctrl": [498, 108]}] } },
+            { "time": "11:30–13:00", "title": "午餐：うなぎ 串焼き たけ（JR 大津站前鰻魚名店）", "nodeId": "otsuLunch", "category": "美食", "pos": "JR 大津站步行 4 分鐘（距車站最近）", "desc": "享用在地評價極高的關西風炭烤鰻魚飯，外酥內嫩。用餐後步行 4 分鐘即抵大津站，動線最順且不踩雷。", "tip": "午餐 11:00–14:00，週四正常營業。（備選：逢坂山かねよ餐廳部 11:00–20:00，已入備案）", "badges": [{"text": "11:00–14:00", "cls": "badge-cat"}, {"text": "週四正常營業", "cls": "badge-loc"}], "transitFromPrev": { "summary": "自三井寺搭計程車下山至大津站前（10 分｜約 ¥1,000）", "legs": [{"from": "miidera", "to": "otsuLunch", "mode": "taxi", "label": "計程車下山用餐", "ctrl": [420, 152]}] } },
+            { "time": "13:45–14:10", "title": "JR 琵琶湖線新快速 返回京都站", "nodeId": "kyotoSta", "category": "交通", "pos": "JR 大津站 ➔ JR 京都站（西行 2 站）", "desc": "取回行李後搭乘 JR 新快速僅 9 分鐘抵京都站，站內留有 20 分鐘緩衝，從容前往 30 號月台轉乘 HARUKA。", "tip": "轉乘空檔可順道在站內買熱咖啡與伴手禮上車享用。", "badges": [{"text": "車程 9 分 ¥200", "cls": "badge-cat"}], "transitFromPrev": { "summary": "JR 新快速往西（9 分｜¥200）", "legs": [{"from": "otsuLunch", "to": "kyotoSta", "mode": "jr", "label": "JR 新快速返京都", "ctrl": [358, 226]}] } },
+            { "time": "14:30–19:00", "title": "特急 HARUKA 赴關西機場 ➔ 華航 CI173 返台", "nodeId": "kix", "category": "航班", "pos": "關西國際機場第一航廈（19:00 起飛）", "desc": "搭乘 14:30 HARUKA（約 15:50 抵關空），從容辦理 CI173 報到與行李託運，有充裕時間免稅採買或至貴賓室休憩。", "tip": "提早 3 小時抵達機場，徹底排除冬季天候或鐵道誤點風險。", "badges": [{"text": "HARUKA ¥3,640", "cls": "badge-cat"}, {"text": "CI173 19:00 起飛", "cls": "badge-loc"}], "transitFromPrev": { "summary": "京都站 30 號月台轉乘 ➔ HARUKA 直達關空（80 分｜¥3,640）", "legs": [{"from": "kyotoSta", "to": "kix", "mode": "haruka", "label": "特急 HARUKA 直達關空", "ctrl": [180, 294], "transferAt": "JR 京都站 30 號月台"}] } }
+          ]
+        }
+      ];
+
+      var SVG_NS = "http://www.w3.org/2000/svg";
       var currentDayIndex = 0;
       var stepByDay = [0, 0, 0, 0];
       var isPlaying = false;
@@ -1982,16 +633,174 @@
         return "M " + p0.x + " " + p0.y + " Q " + p1.x + " " + p1.y + " " + p2.x + " " + p2.y;
       }
 
+      function renderBackdrop(btype) {
+        var parts = [];
+        for (var x = 40; x < 640; x += 60) parts.push('<line x1="' + x + '" y1="0" x2="' + x + '" y2="460" stroke="#EFECE4" stroke-width="1"/>');
+        for (var y = 40; y < 460; y += 60) parts.push('<line x1="0" y1="' + y + '" x2="640" y2="' + y + '" stroke="#EFECE4" stroke-width="1"/>');
+        parts.push('<g transform="translate(596, 40)"><circle cx="0" cy="0" r="17" fill="#FFFFFF" stroke="#D4CEC2" stroke-width="1.2"/><polygon points="0,-12 4,0 0,-3 -4,0" fill="#274156"/><polygon points="0,12 4,0 0,3 -4,0" fill="#C8C1B4"/><text x="0" y="-19" text-anchor="middle" font-size="11" font-weight="700" fill="#274156">N</text></g>');
+        if (btype === "kyoto") {
+          parts.push('<circle cx="325" cy="186" r="100" fill="rgba(39,65,86,0.03)" stroke="#D9D4C9" stroke-dasharray="4 4"/><circle cx="325" cy="186" r="185" fill="none" stroke="#E4DFD4" stroke-dasharray="4 4"/><rect x="145" y="178" width="440" height="16" rx="8" fill="#E7ECEF"/><text x="525" y="74" text-anchor="middle" font-size="12" fill="#86847C" font-weight="500">烏丸口（車站北側）</text><text x="525" y="342" text-anchor="middle" font-size="12" fill="#86847C" font-weight="500">八條口（車站南側）</text><text x="88" y="336" text-anchor="middle" font-size="12" fill="#86847C" font-weight="500">關西機場方向（80分）</text>');
+        } else if (btype === "biwa-west") {
+          parts.push('<path d="M 372,20 C 430,45 455,95 460,165 C 466,225 436,270 444,325 C 452,375 498,415 512,460 L 640,460 L 640,20 Z" fill="#DCEAEF" stroke="#A7CAD6" stroke-width="1.6"/><text x="540" y="195" text-anchor="middle" font-size="19" fill="#588696" font-weight="600">琵 琶 湖</text><text x="76" y="162" text-anchor="middle" font-size="11.5" fill="#7D877E" font-weight="600">比叡山麓</text><text x="112" y="428" text-anchor="middle" font-size="11.5" fill="#86847C" font-weight="600">京都市區（西側）</text>');
+        } else if (btype === "biwa-east") {
+          parts.push('<path d="M 20,20 L 340,20 C 330,90 315,155 270,210 C 232,258 175,305 140,365 C 122,395 100,420 20,435 Z" fill="#DCEAEF" stroke="#A7CAD6" stroke-width="1.6"/><text x="145" y="168" text-anchor="middle" font-size="19" fill="#588696" font-weight="600">琵 琶 湖</text><text x="512" y="346" text-anchor="middle" font-size="12" fill="#86847C" font-weight="600">湖東平原・JR 琵琶湖線</text>');
+        } else if (btype === "return-kix") {
+          parts.push('<path d="M 480,18 L 640,18 L 640,210 C 575,205 540,188 518,162 C 495,134 495,70 480,18 Z" fill="#DCEAEF" stroke="#A7CAD6" stroke-width="1.5"/><path d="M 0,310 C 75,322 145,355 182,460 L 0,460 Z" fill="#E2ECF0" stroke="#B4CFD9" stroke-width="1.4"/><text x="568" y="98" text-anchor="middle" font-size="15" fill="#588696" font-weight="600">琵琶湖</text><text x="64" y="432" text-anchor="middle" font-size="12.5" fill="#6A8F9E" font-weight="600">大阪灣</text>');
+        }
+        return parts.join("");
+      }
+
+      function buildWorkspaces() {
+        var container = document.getElementById("daysContainer");
+        var html = [];
+
+        ITINERARY.forEach(function (day, dayIdx) {
+          var staticRoutes = [];
+          var nodeSvgs = [];
+
+          day.steps.forEach(function (step) {
+            if (!step.transitFromPrev) return;
+            step.transitFromPrev.legs.forEach(function (leg) {
+              if (leg.from === leg.to) return;
+              var fn = day.nodes[leg.from];
+              var tn = day.nodes[leg.to];
+              var cfg = MODE_CONFIG[leg.mode];
+              var d = "M " + fn.x + " " + fn.y + " Q " + leg.ctrl[0] + " " + leg.ctrl[1] + " " + tn.x + " " + tn.y;
+              var dashAttr = cfg.dash ? 'stroke-dasharray="' + cfg.dash + '"' : 'stroke-dasharray="10 6"';
+              staticRoutes.push('<path d="' + d + '" fill="none" stroke="' + cfg.color + '" stroke-width="3" opacity="0.32" stroke-linecap="round"/>');
+              staticRoutes.push('<path class="css-flow-route" d="' + d + '" fill="none" stroke="' + cfg.color + '" stroke-width="2.6" ' + dashAttr + ' stroke-linecap="round"/>');
+            });
+          });
+
+          for (var nid in day.nodes) {
+            var n = day.nodes[nid];
+            var shape = '';
+            if (n.type === "hub") {
+              shape = '<rect x="' + (n.x - 10) + '" y="' + (n.y - 10) + '" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#274156" stroke-width="2.8"/><circle cx="' + n.x + '" cy="' + n.y + '" r="4" fill="#274156"/>';
+            } else if (n.type === "hotel") {
+              shape = '<polygon points="' + n.x + ',' + (n.y - 12) + ' ' + (n.x + 12) + ',' + n.y + ' ' + n.x + ',' + (n.y + 12) + ' ' + (n.x - 12) + ',' + n.y + '" fill="#FFFFFF" stroke="#346978" stroke-width="2.8"/><circle cx="' + n.x + '" cy="' + n.y + '" r="3.8" fill="#346978"/>';
+            } else if (n.type === "dining") {
+              shape = '<circle cx="' + n.x + '" cy="' + n.y + '" r="9.5" fill="#FFF8EE" stroke="#B07D3A" stroke-width="2.8"/><circle cx="' + n.x + '" cy="' + n.y + '" r="3.6" fill="#B07D3A"/>';
+            } else {
+              shape = '<circle cx="' + n.x + '" cy="' + n.y + '" r="9.5" fill="#FFFFFF" stroke="#3D7058" stroke-width="2.8"/><circle cx="' + n.x + '" cy="' + n.y + '" r="3.6" fill="#3D7058"/>';
+            }
+            var lx = n.x + (n.lx || 0);
+            var ly = n.y + (n.ly || -18);
+            var anchor = n.anchor || "middle";
+
+            nodeSvgs.push(
+              '<g class="map-node" data-day="' + dayIdx + '" data-node-id="' + nid + '">' +
+                '<circle cx="' + n.x + '" cy="' + n.y + '" r="11" fill="none" stroke="#A8712E" stroke-width="2.8" class="pulse-circle node-pulse" style="display:none;"/>' +
+                shape +
+                '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" font-size="13.5" font-weight="700" stroke="#FAF8F4" stroke-width="4.5" stroke-linejoin="round">' + n.name + '</text>' +
+                '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" font-size="13.5" font-weight="700" fill="#181F1C">' + n.name + '</text>' +
+                '<text x="' + lx + '" y="' + (ly + 15) + '" text-anchor="' + anchor + '" font-size="11.5" stroke="#FAF8F4" stroke-width="3.5" stroke-linejoin="round">' + n.sub + '</text>' +
+                '<text x="' + lx + '" y="' + (ly + 15) + '" text-anchor="' + anchor + '" font-size="11.5" fill="#66706B">' + n.sub + '</text>' +
+              '</g>'
+            );
+          }
+
+          var stepperItems = [];
+          day.steps.forEach(function (step, sIdx) {
+            var tf = step.transitFromPrev;
+            if (tf) {
+              var fMode = MODE_CONFIG[tf.legs[0].mode];
+              stepperItems.push(
+                '<div class="step-leg-connector"><span>' + fMode.icon + '</span><span>' + tf.summary + '</span></div>'
+              );
+            }
+            var badges = (step.badges || []).map(function (b) {
+              var cls = b.cls.indexOf("tabelog") !== -1 ? "food" : (b.cls.indexOf("warn") !== -1 ? "warn" : "loc");
+              return '<span class="micro-pill ' + cls + '">' + b.text + '</span>';
+            }).join("");
+
+            var activeCls = sIdx === 0 ? " active expanded" : "";
+            var tipBlock = step.tip ? '<div class="step-detail-tip">💡 ' + step.tip + '</div>' : '';
+            var transBlock = tf ? '<div class="step-detail-transit">🚗 交通接駁：' + tf.summary + '</div>' : '';
+
+            stepperItems.push(
+              '<li class="step-node-row' + activeCls + '" data-day="' + dayIdx + '" data-step-idx="' + sIdx + '">' +
+                '<span class="step-dot"></span>' +
+                '<div class="step-row-main">' +
+                  '<span class="step-time-badge">' + step.time + '</span>' +
+                  '<span class="step-title-text">' + step.title + '</span>' +
+                  '<div class="step-badges-group">' + badges + '</div>' +
+                '</div>' +
+                '<div class="step-subtitle-snippet">' + step.desc + '</div>' +
+                '<div class="step-inline-detail">' +
+                  '<div class="step-detail-pos">📍 ' + step.pos + '</div>' +
+                  '<div class="step-detail-desc">' + step.desc + '</div>' +
+                  tipBlock + transBlock +
+                '</div>' +
+              '</li>'
+            );
+          });
+
+          var firstStep = day.steps[0];
+          html.push(
+            '<div class="day-workspace" id="panel-' + day.id + '" data-day-idx="' + dayIdx + '">' +
+              '<div class="workspace-split">' +
+                '<section class="map-box" id="mapBox-' + day.id + '">' +
+                  '<div class="map-header">' +
+                    '<div class="map-header-title">' + day.mapTitle + '</div>' +
+                    '<span class="meta-tag highlight" id="counter-' + day.id + '">第 1 / ' + day.steps.length + ' 站</span>' +
+                  '</div>' +
+                  '<div class="playback-strip js-only-controls">' +
+                    '<button class="ctrl-btn play play-btn" id="playBtn-' + day.id + '" data-day="' + dayIdx + '" type="button">▶ 自動播放</button>' +
+                    '<button class="ctrl-btn prev-btn" data-day="' + dayIdx + '" type="button">⏮ 上一站</button>' +
+                    '<button class="ctrl-btn next-btn" data-day="' + dayIdx + '" type="button">⏭ 下一站</button>' +
+                    '<button class="ctrl-btn reset-btn" data-day="' + dayIdx + '" type="button">↺ 重置</button>' +
+                    '<div class="speed-pills">' +
+                      '<span>步調:</span>' +
+                      '<button class="spd-btn active" data-speed="1" type="button">1x</button>' +
+                      '<button class="spd-btn" data-speed="1.8" type="button">1.8x</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="map-canvas-wrap">' +
+                    '<svg class="schematic-svg" id="svg-' + day.id + '" viewBox="0 0 640 460" width="640" height="460" role="img">' +
+                      '<defs><filter id="softShadow-' + day.id + '" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#181F1C" flood-opacity="0.2"/></filter></defs>' +
+                      '<g class="backdrop-layer">' + renderBackdrop(day.backdrop) + '</g>' +
+                      '<g class="base-routes-layer">' + staticRoutes.join("") + '</g>' +
+                      '<g class="active-route-layer" id="activeRoute-' + day.id + '"></g>' +
+                      '<g class="nodes-layer">' + nodeSvgs.join("") + '</g>' +
+                      '<g class="vehicle-layer" id="vehicleLayer-' + day.id + '"></g>' +
+                    '</svg>' +
+                  '</div>' +
+                  '<div class="mini-hud" id="hud-' + day.id + '">' +
+                    '<div class="mini-hud-top">' +
+                      '<span class="mini-hud-target" id="hudTitle-' + day.id + '">' + firstStep.time + '｜' + firstStep.title + '</span>' +
+                      '<span class="mini-hud-state arrived" id="hudStatus-' + day.id + '">起點就緒</span>' +
+                    '</div>' +
+                    '<div class="mini-progress-bar"><div class="mini-progress-fill" id="hudProgress-' + day.id + '"></div></div>' +
+                  '</div>' +
+                  '<div class="map-legend-bar">' +
+                    '<span class="legend-item"><span class="legend-line" style="background:#274156;"></span>特急</span>' +
+                    '<span class="legend-item"><span class="legend-line" style="background:#346978;"></span>JR</span>' +
+                    '<span class="legend-item"><span class="legend-line" style="background:#3D7058;"></span>接駁車</span>' +
+                    '<span class="legend-item"><span class="legend-line" style="background:#B07D3A;"></span>計程車</span>' +
+                    '<span class="legend-item"><span class="legend-line" style="border-top:2px dashed #9E523F;height:0;"></span>徒步</span>' +
+                  '</div>' +
+                '</section>' +
+                '<section class="timeline-panel">' +
+                  '<div class="day-brief-text">' +
+                    '<div><strong>當日主軸：</strong>' + day.summary.theme + '</div>' +
+                    '<div><strong>預估交通費：</strong>' + day.summary.cost + '</div>' +
+                    '<div><strong>氣候提醒：</strong>' + day.summary.weather + '</div>' +
+                  '</div>' +
+                  '<ol class="stepper-list">' + stepperItems.join("") + '</ol>' +
+                '</section>' +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        container.innerHTML = html.join("");
+      }
+
       function cancelAnim() {
         runToken++;
-        if (animFrameId) {
-          cancelAnimationFrame(animFrameId);
-          animFrameId = null;
-        }
-        if (stepTimeoutId) {
-          clearTimeout(stepTimeoutId);
-          stepTimeoutId = null;
-        }
+        if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
+        if (stepTimeoutId) { clearTimeout(stepTimeoutId); stepTimeoutId = null; }
       }
 
       function stopPlayback() {
@@ -2025,7 +834,7 @@
         }
       }
 
-      function updateTimelineUI(dayIdx, stepIdx) {
+      function updateTimelineUI(dayIdx, stepIdx, toggleExpand) {
         var day = ITINERARY[dayIdx];
         var panel = document.getElementById("panel-" + day.id);
         if (!panel) return;
@@ -2035,8 +844,17 @@
         var rows = panel.querySelectorAll(".step-node-row");
         for (var i = 0; i < rows.length; i++) {
           var isCur = Number(rows[i].getAttribute("data-step-idx")) === stepIdx;
-          if (isCur) rows[i].classList.add("active");
-          else rows[i].classList.remove("active");
+          if (isCur) {
+            rows[i].classList.add("active");
+            if (toggleExpand) {
+              rows[i].classList.toggle("expanded");
+            } else {
+              rows[i].classList.add("expanded");
+            }
+          } else {
+            rows[i].classList.remove("active");
+            rows[i].classList.remove("expanded");
+          }
         }
       }
 
@@ -2204,15 +1022,15 @@
         runLeg(0);
       }
 
-      function goToStep(dayIdx, stepIdx, autoAdvance) {
+      function goToStep(dayIdx, stepIdx, autoAdvance, toggleExpand) {
         var day = ITINERARY[dayIdx];
         var clamped = Math.max(0, Math.min(day.steps.length - 1, stepIdx));
         stepByDay[dayIdx] = clamped;
-        updateTimelineUI(dayIdx, clamped);
+        updateTimelineUI(dayIdx, clamped, toggleExpand);
         animateStep(dayIdx, clamped, function () {
           if (autoAdvance && isPlaying && currentDayIndex === dayIdx) {
             if (clamped < day.steps.length - 1) {
-              goToStep(dayIdx, clamped + 1, true);
+              goToStep(dayIdx, clamped + 1, true, false);
             } else {
               stopPlayback();
             }
@@ -2229,66 +1047,25 @@
           btn.textContent = "⏸ 暫停";
         }
         var cur = stepByDay[dayIdx];
-        var startIdx;
-        if (cur >= day.steps.length - 1) {
-          startIdx = day.steps[0].transitFromPrev ? 0 : (day.steps.length > 1 ? 1 : 0);
-        } else if (cur === 0 && !day.steps[0].transitFromPrev) {
-          startIdx = day.steps.length > 1 ? 1 : 0;
-        } else {
-          startIdx = cur;
-        }
-        goToStep(dayIdx, startIdx, true);
+        var startIdx = cur >= day.steps.length - 1 ? 0 : cur;
+        goToStep(dayIdx, startIdx, true, false);
       }
 
-      var overlay = document.getElementById("detailOverlay");
-      var sheetTime = document.getElementById("sheetTime");
-      var sheetTitle = document.getElementById("sheetTitle");
-      var sheetPos = document.getElementById("sheetPos");
-      var sheetDesc = document.getElementById("sheetDesc");
-      var sheetTip = document.getElementById("sheetTip");
-      var sheetTransit = document.getElementById("sheetTransit");
-      var closeBtn = document.getElementById("sheetCloseBtn");
+      // 初始化 DOM
+      buildWorkspaces();
 
-      function openDetailSheet(dayIdx, stepIdx) {
-        var step = ITINERARY[dayIdx].steps[stepIdx];
-        sheetTime.textContent = step.time + " · " + step.category;
-        sheetTitle.textContent = step.title;
-        sheetPos.textContent = "📍 " + step.pos;
-        sheetDesc.textContent = step.desc;
-        if (step.tip) {
-          sheetTip.style.display = "block";
-          sheetTip.textContent = "💡 " + step.tip;
-        } else {
-          sheetTip.style.display = "none";
-        }
-        if (step.transitFromPrev) {
-          sheetTransit.style.display = "block";
-          sheetTransit.textContent = "🚗 交通方式：" + step.transitFromPrev.summary;
-        } else {
-          sheetTransit.style.display = "none";
-        }
-        overlay.classList.add("open");
-      }
-
-      function closeDetailSheet() {
-        overlay.classList.remove("open");
-      }
-
-      closeBtn.addEventListener("click", closeDetailSheet);
-      overlay.addEventListener("click", function(e) {
-        if (e.target === overlay) closeDetailSheet();
-      });
-
+      // 監聽單選天數標籤
       var radios = document.querySelectorAll(".day-radio");
       for (var r = 0; r < radios.length; r++) {
         radios[r].addEventListener("change", function (e) {
           if (!e.target.checked) return;
           stopPlayback();
           currentDayIndex = Number(e.target.value);
-          goToStep(currentDayIndex, stepByDay[currentDayIndex], false);
+          goToStep(currentDayIndex, stepByDay[currentDayIndex], false, false);
         });
       }
 
+      // 事件委派
       document.addEventListener("click", function (e) {
         var target = e.target;
 
@@ -2304,7 +1081,7 @@
         if (prevB) {
           var dIdxP = Number(prevB.getAttribute("data-day"));
           stopPlayback();
-          if (stepByDay[dIdxP] > 0) goToStep(dIdxP, stepByDay[dIdxP] - 1, false);
+          if (stepByDay[dIdxP] > 0) goToStep(dIdxP, stepByDay[dIdxP] - 1, false, false);
           return;
         }
 
@@ -2313,7 +1090,7 @@
           var dIdxN = Number(nextB.getAttribute("data-day"));
           stopPlayback();
           if (stepByDay[dIdxN] < ITINERARY[dIdxN].steps.length - 1) {
-            goToStep(dIdxN, stepByDay[dIdxN] + 1, false);
+            goToStep(dIdxN, stepByDay[dIdxN] + 1, false, false);
           }
           return;
         }
@@ -2322,7 +1099,7 @@
         if (resetB) {
           var dIdxR = Number(resetB.getAttribute("data-day"));
           stopPlayback();
-          goToStep(dIdxR, 0, false);
+          goToStep(dIdxR, 0, false, false);
           return;
         }
 
@@ -2338,16 +1115,17 @@
           return;
         }
 
+        // 點擊站點項目：原地展開詳情，完全不彈出遮罩或霧化主畫面
         var stepRow = target.closest(".step-node-row");
         if (stepRow) {
           var dIdxS = Number(stepRow.getAttribute("data-day"));
           var sIdxS = Number(stepRow.getAttribute("data-step-idx"));
           stopPlayback();
-          goToStep(dIdxS, sIdxS, false);
-          openDetailSheet(dIdxS, sIdxS);
+          goToStep(dIdxS, sIdxS, false, true);
           return;
         }
 
+        // 點擊地圖上的站點節點
         var nodeG = target.closest(".map-node");
         if (nodeG) {
           var dIdxM = Number(nodeG.getAttribute("data-day"));
@@ -2356,15 +1134,18 @@
           for (var k = 0; k < steps.length; k++) {
             if (steps[k].nodeId === nid) {
               stopPlayback();
-              goToStep(dIdxM, k, false);
-              openDetailSheet(dIdxM, k);
+              goToStep(dIdxM, k, false, false);
+              var el = document.querySelector("#panel-" + ITINERARY[dIdxM].id + ' .step-node-row[data-step-idx="' + k + '"]');
+              if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+              }
               break;
             }
           }
         }
       });
 
-      goToStep(0, 0, false);
+      goToStep(0, 0, false, false);
     })();
   </script>
 </body>
