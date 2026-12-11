@@ -136,6 +136,38 @@
       font-weight: 600;
     }
 
+    .top-meta-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+
+    .top-info-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .top-info-icon {
+      flex-shrink: 0;
+      font-size: 13.5px;
+      line-height: 1;
+    }
+
+    .top-info-link {
+      color: var(--c-teal);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .top-info-link:hover {
+      text-decoration: underline;
+    }
+
     /* 純 CSS 單選按鈕日期切換 */
     .day-radio, .backup-radio {
       position: absolute;
@@ -443,13 +475,13 @@
         <div class="brand-eyebrow">KYOTO &amp; SHIGA WINTER TRIP · 2026</div>
         <h1>京都・滋賀 四日行程指南</h1>
       </div>
-      <div class="top-meta-pills">
-        <span class="meta-tag highlight">✈️ 去程 12/14 CI152（TPE 二航廈 ➔ KIX 一航廈）</span>
-        <span class="meta-tag highlight">✈️ 回程 12/17 CI173（KIX 一航廈 ➔ TPE 二航廈）</span>
-        <span class="meta-tag highlight">🏨 12/14 三井花園京都站前</span>
-        <span class="meta-tag highlight">🏨 12/15–17 大津王子 Lake Floor</span>
-        <span class="meta-tag cost">四日交通約 ¥23,000–¥24,700</span>
-        <a class="meta-tag" href="#backupWrapper">📂 備案清單</a>
+      <div class="top-meta-lines">
+        <div class="top-info-line"><span class="top-info-icon" aria-hidden="true">✈️</span><span>去程 12/14 CI152（TPE 二航廈 ➔ KIX 一航廈）</span></div>
+        <div class="top-info-line"><span class="top-info-icon" aria-hidden="true">✈️</span><span>回程 12/17 CI173（KIX 一航廈 ➔ TPE 二航廈）</span></div>
+        <div class="top-info-line"><span class="top-info-icon" aria-hidden="true">🏨</span><span>12/14 三井花園京都站前</span></div>
+        <div class="top-info-line"><span class="top-info-icon" aria-hidden="true">🏨</span><span>12/15–17 大津王子 Lake Floor</span></div>
+        <div class="top-info-line"><span class="top-info-icon" aria-hidden="true">💴</span><span>四日交通約 ¥23,000–¥24,700</span></div>
+        <div class="top-info-line"><span class="top-info-icon" aria-hidden="true">📂</span><a class="top-info-link" href="#backupWrapper">備案清單</a></div>
       </div>
     </header>
 
